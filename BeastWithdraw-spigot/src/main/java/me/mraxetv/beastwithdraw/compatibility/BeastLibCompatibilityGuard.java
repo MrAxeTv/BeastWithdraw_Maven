@@ -23,7 +23,7 @@ import java.util.Set;
 
 public class BeastLibCompatibilityGuard {
 
-    private static final String REQUIRED_BEASTLIB_VERSION = "1.6.22";
+    private static final String REQUIRED_BEASTLIB_VERSION = "1.6.23";
     private static final String BEASTLIB_UPDATE_LINK = "https://modrinth.com/plugin/beastlib";
 
     private final BeastWithdrawPlugin pl;

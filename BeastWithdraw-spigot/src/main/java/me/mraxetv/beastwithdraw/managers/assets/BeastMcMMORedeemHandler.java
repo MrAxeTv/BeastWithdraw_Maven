@@ -23,7 +23,6 @@ public class BeastMcMMORedeemHandler extends AssetHandler<Long> {
     private static final String API_CLASS = "me.mraxetv.beastmcmmoiredeem.api.BeastMcMMORedeemAPI";
     private static final String DEFAULT_COMMAND_NAME = "mcmmocreditwithdraw";
     private static final String DEFAULT_SKILL_NBT_KEY = "BeastMcMMORedeemSkill";
-    private static final String SKILL_WITHDRAW_PERMISSION = "BeastWithdraw.McMMORedeemCredits.Withdraw.Skill";
 
     private McMMORedeemCreditNoteCMD mcMMORedeemCreditNoteCMD;
     private BeastMcMMORedeemHandler skillHandler;
@@ -62,7 +61,9 @@ public class BeastMcMMORedeemHandler extends AssetHandler<Long> {
 
     public boolean isSkillNotesEnabled() {
         BeastMcMMORedeemHandler handler = getSkillConfigHandler();
-        return handler.getConfig().getBoolean("Settings.Enabled", false) && invokeStaticBoolean("isSkillNoteExchangeEnabled");
+        return getPlugin().isProductFeatureAvailable(BeastWithdrawPlugin.FEATURE_BEASTMCMMO_REDEEM_SKILL)
+                && handler.getConfig().getBoolean("Settings.Enabled", false)
+                && invokeStaticBoolean("isSkillNoteExchangeEnabled");
     }
 
     public boolean hasSkillWithdrawPermission(Player player) {
@@ -70,7 +71,12 @@ public class BeastMcMMORedeemHandler extends AssetHandler<Long> {
             return false;
         }
 
-        return player.hasPermission(SKILL_WITHDRAW_PERMISSION);
+        return player.hasPermission(getPermissionNode("Withdraw.Skill"));
+    }
+
+    @Override
+    public String getPermissionRoot() {
+        return "BeastWithdraw.BeastMcMMORedeem";
     }
 
     public String normalizeSkillName(String skillName) {

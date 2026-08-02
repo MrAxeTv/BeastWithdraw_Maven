@@ -8,7 +8,7 @@
 ## Slot numbers are 1-based.
 Enabled: false
 ##Direct depositor command: /%currency_id_lower%deposit
-##Hardcoded permission: BeastWithdraw.<currency_id>.Depositor.Use
+##Hardcoded permission: BeastWithdraw.BeastTokens.<currency_id>.Depositor.Use
 Command:
   Name: "%currency_id_lower%deposit"
   Aliases:

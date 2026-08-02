@@ -5,7 +5,7 @@ authors: [MrAxeTv]
 main: me.mraxetv.beastwithdraw.BeastWithdrawPlugin
 description: Simple handy withdraw plugin.
 version: ${project.version}
-softdepend: [Essentials, Vault, BeastTokens, BeastLifeSteal, BeastMcMMORedeem]
+softdepend: [Essentials, Vault, BeastTokens, BeastLifeSteal, BeastMcMMORedeem, Shopkeepers]
 depend: [BeastLib]
 api-version: 1.13
 website: www.BeastUniverseStudio.com
@@ -22,31 +22,31 @@ permissions:
   BeastWithdraw.PlayerPointsNote.WithdrawGui.Use:
     description: Allows opening the PlayerPoints-specific withdraw GUI when enabled.
     default: false
-  BeastWithdraw.heartwithdraw.WithdrawGui.Use:
+  BeastWithdraw.BeastLifeSteal.WithdrawGui.Use:
     description: Allows opening the BeastLifeSteal heart-specific withdraw GUI when enabled.
     default: false
-  BeastWithdraw.McMMORedeemCredits.WithdrawGui.Use:
+  BeastWithdraw.BeastMcMMORedeem.WithdrawGui.Use:
     description: Allows opening the BeastMcMMORedeem credit-specific withdraw GUI when enabled.
     default: false
-  BeastWithdraw.McMMORedeemCredits.Withdraw:
+  BeastWithdraw.BeastMcMMORedeem.Withdraw:
     description: Allows withdrawing BeastMcMMORedeem credit balance notes.
     default: true
-  BeastWithdraw.McMMORedeemCredits.Withdraw.All:
+  BeastWithdraw.BeastMcMMORedeem.Withdraw.All:
     description: Allows withdrawing all BeastMcMMORedeem credits into notes.
     default: true
-  BeastWithdraw.McMMORedeemCredits.Withdraw.Skill:
+  BeastWithdraw.BeastMcMMORedeem.Withdraw.Skill:
     description: Allows withdrawing existing mcMMO skill progress into BeastMcMMORedeem skill notes.
     default: op
-  BeastWithdraw.McMMORedeemCredits.Redeem:
+  BeastWithdraw.BeastMcMMORedeem.Redeem:
     description: Allows redeeming BeastMcMMORedeem credit and skill notes.
     default: true
-  BeastWithdraw.McMMORedeemCredits.Redeem.Stacked:
+  BeastWithdraw.BeastMcMMORedeem.Redeem.Stacked:
     description: Allows sneak-redeeming stacked BeastMcMMORedeem notes.
     default: true
-  BeastWithdraw.McMMORedeemCredits.ByPass.Fee:
+  BeastWithdraw.BeastMcMMORedeem.ByPass.Fee:
     description: Allows bypassing BeastMcMMORedeem credit and skill-note withdraw fees.
     default: op
-  BeastWithdraw.McMMORedeemCredits.ByPass.Tax:
+  BeastWithdraw.BeastMcMMORedeem.ByPass.Tax:
     description: Allows bypassing BeastMcMMORedeem credit and skill-note redeem taxes.
     default: op
   BeastWithdraw.Depositor.Use:
@@ -61,13 +61,13 @@ permissions:
   BeastWithdraw.PlayerPointsNote.Depositor.Use:
     description: Allows opening the PlayerPoints-specific depositor GUI when enabled.
     default: false
-  BeastWithdraw.heartwithdraw.Depositor.Use:
+  BeastWithdraw.BeastLifeSteal.Depositor.Use:
     description: Allows opening the BeastLifeSteal heart-specific depositor GUI when enabled.
     default: false
-  BeastWithdraw.McMMORedeemCredits.Depositor.Use:
+  BeastWithdraw.BeastMcMMORedeem.Depositor.Use:
     description: Allows opening the BeastMcMMORedeem credit-specific depositor GUI when enabled.
     default: false
-  BeastWithdraw.McMMORedeemCredits.Depositor.Skill.Use:
+  BeastWithdraw.BeastMcMMORedeem.Depositor.Skill.Use:
     description: Allows opening the BeastMcMMORedeem skill-note depositor GUI when enabled.
     default: false
   BeastWithdraw.admin.debug:

@@ -8,8 +8,8 @@
 ## Keep ConfigVersion unchanged unless a plugin update changes it.
 Prefix: "&6[&4&lBeast&b&lWithdraw&6]&r&e"
 Help:
-  Header: "&7&l&mâŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯&r&7&l[ &4Beast&bWithdraw &eHelp &7&l]&mâŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯"
-  Footer: "&7&l&mâŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯"
+  Header: "&8&m----------------&r &4Beast&bWithdraw &eHelp &8&m----------------"
+  Footer: "&8&m------------------------------------------------"
 Withdraws:
   ##General command, admin, safety, and required-item messages.
   Admin:
@@ -58,4 +58,4 @@ Depositor:
   SkippedCapacity: "%prefix% &cSkipped %items% note(s) because your balance is already full."
 PlaceHolder:
   StackSize: "%amount%x "
-ConfigVersion: 3.4
+ConfigVersion: 3.5

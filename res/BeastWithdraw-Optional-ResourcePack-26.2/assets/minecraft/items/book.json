@@ -1,0 +1,97 @@
+{
+    "model":  {
+                  "type":  "minecraft:range_dispatch",
+                  "property":  "minecraft:custom_model_data",
+                  "index":  0,
+                  "entries":  [
+                                  {
+                                      "threshold":  600,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/mcmmo_skill_regular"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  601,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/book"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  610,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/mcmmo_skill_small"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  611,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/book"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  620,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/mcmmo_skill_medium"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  621,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/book"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  630,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/mcmmo_skill_large"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  631,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/book"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  640,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/mcmmo_skill_premium"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  641,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/book"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  650,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/mcmmo_skill_legendary"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  651,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/book"
+                                                }
+                                  }
+                              ],
+                  "fallback":  {
+                                   "type":  "minecraft:model",
+                                   "model":  "minecraft:item/book"
+                               }
+              }
+}

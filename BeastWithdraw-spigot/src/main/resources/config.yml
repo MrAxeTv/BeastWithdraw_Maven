@@ -87,7 +87,10 @@ Settings:
   ##Cancel villager trading with withdraw items.
   VillagerTrade:
     Allow: false
-    ##Shopkeepers support. If enabled, remove signer-only lore from notes if you want identical notes to stack/trade cleanly.
+    ##BeastWithdraw Plus version feature. This setting has no effect in the free build.
+    ##Shopkeepers support. Temporarily matches merchant input notes while ignoring only Signed, Signer, and lore differences.
+    ##Material, display name, withdraw type, stored amount, tax, model data, and all other item data must still match.
+    ##The player's original signed note is restored when removed and is preserved when a player shop receives it.
     AllowShopKeeperPlugin: true
   ##Disable using withdraw items in crafting.
   CancelCrafting: true

@@ -68,6 +68,11 @@ public class BeastLifeStealHandler extends AssetHandler<Integer> {
     }
 
     @Override
+    public String getPermissionRoot() {
+        return "BeastWithdraw.BeastLifeSteal";
+    }
+
+    @Override
     public WithdrawCMD getWithdrawCMD() {
         return heartWithdrawCMD;
     }

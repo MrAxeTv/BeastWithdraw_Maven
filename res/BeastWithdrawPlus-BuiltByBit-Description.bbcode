@@ -1,0 +1,372 @@
+[CENTER][SIZE=6][B]BeastWithdraw Plus[/B][/SIZE]
+[SIZE=4][B]Advanced XP, Money, Token, Points, Hearts & mcMMO Withdrawal Plugin[/B][/SIZE][/CENTER]
+
+⭐ [B]BeastWithdraw Plus[/B] is a powerful and highly configurable withdrawal system that lets players convert server balances into physical note items.
+
+Players can withdraw [B]XP, money, BeastTokens currencies, PlayerPoints, BeastLifeSteal hearts, BeastMcMMORedeem credits, and mcMMO skill progress[/B] into redeemable notes or bottles.
+
+All note values are stored safely using [B]NBT data[/B], with full support for custom item names, lore, glow, skull textures, custom model data, taxes, fees, permissions, GUI menus, animations, required items, deposit menus, and transaction logging.
+
+By purchasing [B]BeastWithdraw Plus[/B], you receive the same core experience as the free version, plus the newest premium features, faster updates, priority support, and direct help from the developer.
+
+Your support helps keep BeastWithdraw actively maintained and improved.
+
+Perfect for [B]Survival[/B], [B]Prison[/B], [B]RPG[/B], [B]Lifesteal[/B], [B]mcMMO[/B], and [B]Economy[/B] servers.
+
+[SIZE=5][B]⚠️ Required Dependency[/B][/SIZE]
+❗ BeastWithdraw Plus [B]requires BeastLib[/B] to run.
+
+[B]Download BeastLib:[/B]
+[URL='https://www.spigotmc.org/resources/beastlib.108586/']BeastLib Dependency[/URL]
+
+[SIZE=5][B]✨ Main Features[/B][/SIZE]
+✅ Withdraw [B]XP into XP Bottles[/B]
+✅ Withdraw [B]money into Cash Notes[/B]
+✅ Withdraw [B]BeastTokens currencies[/B] into notes
+✅ Withdraw [B]PlayerPoints[/B] into notes
+✅ Withdraw [B]BeastLifeSteal hearts[/B] into redeemable heart notes
+✅ Withdraw [B]BeastMcMMORedeem credits[/B] into notes
+✅ Withdraw [B]specific mcMMO skill progress[/B] into skill-bound notes
+✅ Redeem [B]single notes[/B] or [B]entire stacks by sneaking[/B]
+✅ Fully configurable [B]withdraw GUI[/B] with amount editor, stack editor, max button, preview item, and confirm button
+✅ Fully configurable [B]deposit GUI[/B] where players place notes and redeem them back into balances
+✅ Optional [B]per-type GUI commands[/B]
+✅ Optional [B]required base item[/B] before players can create notes
+✅ Configurable [B]min/max withdraw limits[/B]
+✅ Permission-based [B]withdraw limits, tax overrides, and note groups[/B]
+✅ Optional [B]redeem tax[/B]
+✅ Optional [B]withdraw fee[/B]
+✅ [B]Formatted values[/B] on item names, lore, GUI buttons, and messages
+✅ Custom note [B]material, name, lore, glow, flags, skull texture, enchants, and custom model data[/B]
+✅ Amount-based [B]item overrides[/B] for resource packs
+✅ Admin-created notes with optional [B]signer, stack size, tax, and forced visual override[/B]
+✅ Safe [B]NBT storage[/B] for note values, note type, amount overrides, and mcMMO skill data
+✅ Blocks [B]crafting, grindstone use, villager trading, and unsafe note usage[/B]
+✅ Configurable [B]withdraw/redeem sounds[/B]
+✅ Configurable [B]GUI click/open sounds[/B]
+✅ GUI open animations: [B]CENTER_OUT, SPIRAL, SNAKE, RANDOM_POP, RAIN[/B], and more
+✅ [B][URL='https://www.spigotmc.org/resources/shopkeepers.80756/']Shopkeepers integration[/URL][/B] for trading signed withdrawal items when signer NBT or lore differs
+✅ Drop XP bottles on [B]player death[/B]
+✅ Transaction logging to [B]console, combined files, and per-type log files[/B]
+✅ Config doctor command to help find [B]bad GUI slots, invalid materials, invalid limits, and common config issues[/B]
+✅ Update notifications for free and premium builds
+✅ Readable, documented YAML configs
+✅ Built for serious servers that need [B]flexible, polished, and safe[/B] withdrawal systems
+
+More features are actively being added.
+Suggestions are always welcome!
+
+[SIZE=5][B]🎨 Optional Minecraft 26.2 Resource Pack[/B][/SIZE]
+An optional [B]128x128 Minecraft Java 26.2 resource pack[/B] is ready for separate download. It contains 42 item textures: a regular visual plus [B]small, medium, large, premium, and legendary[/B] amount tiers for XP bottles, cash notes, BeastTokens, PlayerPoints, heart satchels, mcMMO credits, and mcMMO skill books.
+
+The included Withdraw.yml examples already map every model and tier with collision-safe custom model data values. [B]Settings.AmountOverrides.Enabled[/B] defaults to true for all bundled withdraw types; disable it per type when the optional pack is not distributed to players.
+
+[I]The optional resource pack is distributed separately and is not included in the BuiltByBit product archive.[/I]
+
+[SIZE=5][B]⚖️ Free vs Plus Feature Comparison[/B][/SIZE]
+[I]This listing is for BeastWithdraw Plus, including the premium GUI, note integrations, custom-model-data support, and amount-based item overrides described above.[/I]
+
+[SIZE=5][B] Installation[/B][/SIZE]
+1️⃣ Download [B]BeastWithdrawPlus.jar[/B]
+2️⃣ Place it into your [B]/plugins[/B] folder
+3️⃣ Install [B]BeastLib[/B]
+4️⃣ Install any optional supported plugins you want to use
+5️⃣ Restart your server
+
+The plugin will generate its config files automatically.
+
+[SIZE=5][B] Supported Plugins[/B][/SIZE]
+[B]Required[/B]
+
+[LIST]
+[*][URL='https://www.spigotmc.org/resources/beastlib.108586/']BeastLib[/URL]
+[/LIST]
+
+[B]Optional Integrations[/B]
+
+[LIST]
+[*]Vault
+[*]EssentialsX or any Vault-compatible economy
+[*][URL='https://www.spigotmc.org/resources/beasttokens-custom-currency.20806/']BeastTokens[/URL]
+[*]PlayerPoints
+[*]BeastLifeSteal
+[*]BeastMcMMORedeem
+[*][URL='https://www.spigotmc.org/resources/shopkeepers.80756/']Shopkeepers[/URL]
+[/LIST]
+
+[SIZE=5][B] GUI Preview[/B][/SIZE]
+[CENTER][SIZE=4][B]Withdraw Type Selector GUI[/B][/SIZE]
+[IMG]https://raw.githubusercontent.com/MrAxeTv/BeastWithdraw_Maven/master/res/BeastWithdrawPlus-Withdraw-Type-Selector-GUI.png[/IMG]
+[I]Players choose what they want to withdraw: XP, money, BeastTokens, PlayerPoints, hearts, mcMMO credits, or mcMMO skill notes.[/I]
+
+[SIZE=4][B]Withdraw Amount Editor GUI[/B][/SIZE]
+[IMG]https://raw.githubusercontent.com/MrAxeTv/BeastWithdraw_Maven/master/res/BeastWithdrawPlus-Withdraw-Amount-Editor-GUI.png[/IMG]
+[I]Players choose the currency amount, stack size, max amount, preview the real note item, and confirm the withdraw.[/I]
+
+[SIZE=4][B]Deposit GUI[/B][/SIZE]
+[I]Players place notes into deposit slots and click the deposit button to redeem them back into balances.[/I][/CENTER]
+
+[SIZE=5][B]️ GUI System[/B][/SIZE]
+[SIZE=4][B]Withdraw Menu[/B][/SIZE]
+Opens the main withdraw GUI. Players select a note type, adjust the amount, adjust stack size, preview the real note item, and confirm.
+
+[B]Open with:[/B]
+[LIST]
+[*][B][COLOR=rgb(113, 231, 255)]/withdrawmenu[/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/withdrawgui[/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/notewithdraw[/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/withdrawnotes[/COLOR][/B]
+[/LIST]
+
+[B]The withdraw GUI has two main screens:[/B]
+✅ [B]Withdraw Type Selector[/B] - players choose what they want to withdraw.
+✅ [B]Withdraw Amount Editor[/B] - players choose amount, stack size, max amount, preview the note, and confirm.
+
+[SIZE=4][B]Deposit Menu[/B][/SIZE]
+Opens the depositor GUI. Players place BeastWithdraw notes into the GUI and redeem accepted notes back into their balances.
+
+[B]Open with:[/B]
+[LIST]
+[*][B][COLOR=rgb(113, 231, 255)]/depositnotes[/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/depositor[/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/depositnote[/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/deposite[/COLOR][/B]
+[/LIST]
+
+[B]Both GUIs support:[/B]
+✅ Configurable title, size, buttons, lore, filler items, and slots
+✅ Accepted type filters
+✅ Click sounds
+✅ Open animations
+✅ Empty-slot filler patterns
+✅ Per-type command overrides
+✅ Safe item return when the GUI closes
+
+[SIZE=5][B] Player Commands[/B][/SIZE]
+[SIZE=4][B] XP Bottles[/B][/SIZE]
+[LIST]
+[*][B][COLOR=rgb(113, 231, 255)]/xpbottle <xp> [stack][/COLOR][/B] - withdraw a specific XP amount
+[*][B][COLOR=rgb(113, 231, 255)]/xpbottle all [stack][/COLOR][/B] - withdraw all available XP
+[*][B][COLOR=rgb(113, 231, 255)]/xpbottle <levels>L [stack][/COLOR][/B] - withdraw XP based on player levels
+[/LIST]
+
+[B]Examples:[/B] [COLOR=rgb(131, 255, 166)][B]/xpbottle 500 3[/B][/COLOR] • [COLOR=rgb(131, 255, 166)][B]/xpbottle all[/B][/COLOR] • [COLOR=rgb(131, 255, 166)][B]/xpbottle 10L[/B][/COLOR]
+
+[SIZE=4][B] Cash Notes[/B][/SIZE]
+[LIST]
+[*][B][COLOR=rgb(113, 231, 255)]/cashnote <amount> [stack][/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/cashnote all [stack][/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/withdraw <amount> [stack][/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/withdraw all [stack][/COLOR][/B]
+[/LIST]
+
+[SIZE=4][B] BeastTokens Currency Notes[/B][/SIZE]
+BeastWithdraw creates one withdraw command per BeastTokens currency.
+
+[B]Examples:[/B]
+[LIST]
+[*][B][COLOR=rgb(113, 231, 255)]/tokenswithdraw <amount> [stack][/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/tokenswithdraw all [stack][/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/gemswithdraw <amount> [stack][/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/gemswithdraw all [stack][/COLOR][/B]
+[/LIST]
+
+[SIZE=4][B]⭐ PlayerPoints Notes[/B][/SIZE]
+[LIST]
+[*][B][COLOR=rgb(113, 231, 255)]/playerpointsnote <amount> [stack][/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/playerpointsnote all [stack][/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/playerpointswithdraw <amount> [stack][/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/pointswithdraw <amount> [stack][/COLOR][/B]
+[/LIST]
+
+[SIZE=4][B]❤️ BeastLifeSteal Heart Notes[/B][/SIZE]
+[LIST]
+[*][B][COLOR=rgb(113, 231, 255)]/heartwithdraw [amount] [stack] [confirm][/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/withdrawheart [amount] [stack] [confirm][/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/blswithdraw [amount] [stack] [confirm][/COLOR][/B]
+[/LIST]
+
+[SIZE=4][B] BeastMcMMORedeem Credit Notes[/B][/SIZE]
+[LIST]
+[*][B][COLOR=rgb(113, 231, 255)]/mcmmocreditwithdraw <amount> [stack][/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/mcmmocreditwithdraw all [stack][/COLOR][/B]
+[/LIST]
+
+[SIZE=4][B]⚔️ mcMMO Skill Notes[/B][/SIZE]
+[LIST]
+[*][B][COLOR=rgb(113, 231, 255)]/mcmmocreditwithdraw <skill> <amount> [stack][/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/mcmmocreditwithdraw <skill> all [stack][/COLOR][/B]
+[/LIST]
+
+Creates a note bound to the exact selected mcMMO skill.
+
+[SIZE=5][B]️ Admin Commands[/B][/SIZE]
+[LIST]
+[*][B][COLOR=rgb(113, 231, 255)]/beastwithdraw give <player> <type> <amount> [stack] [tax] [signer] [-override <id>] [-s][/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/beastwithdraw giveAll <type> <amount> [stack] [tax] [signer] [-override <id>] [-s][/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/beastwithdraw reload[/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/beastwithdraw version[/COLOR][/B] - shows the installed version and Free/Plus edition with links to [URL='https://modrinth.com/plugin/beastwithdraw']Modrinth Free[/URL] and [URL='https://www.spigotmc.org/resources/beastwithdraw-plus-multy-withdraw.130867/']SpigotMC Plus[/URL]
+[*][B][COLOR=rgb(113, 231, 255)]/beastwithdraw help[/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/beastwithdraw doctor[/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/beastwithdraw debug[/COLOR][/B]
+[/LIST]
+
+[B]mcMMO skill-note admin syntax:[/B]
+[LIST]
+[*][B][COLOR=rgb(113, 231, 255)]/beastwithdraw give <player> mcmmoredeemskillcredits <skill> <amount> [stack] [tax] [signer] [-override <id>] [-s][/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]/beastwithdraw giveAll mcmmoredeemskillcredits <skill> <amount> [stack] [tax] [signer] [-override <id>] [-s][/COLOR][/B]
+[/LIST]
+
+[B]Common note type ids:[/B]
+[LIST]
+[*][B]XpBottle[/B]
+[*][B]CashNote[/B]
+[*][B]PlayerPointsNote[/B]
+[*][B]heartwithdraw[/B]
+[*][B]mcmmoredeemcredits[/B]
+[*][B]mcmmoredeemskillcredits[/B]
+[*][B]<beasttokens_currency_id>[/B]
+[/LIST]
+
+[B]BeastTokens examples:[/B] [COLOR=rgb(131, 255, 166)][B]/beastwithdraw give MrAxeTv tokens 100[/B][/COLOR] • [COLOR=rgb(131, 255, 166)][B]/beastwithdraw give MrAxeTv gems 500[/B][/COLOR]
+
+[SIZE=5][B] Permissions[/B][/SIZE]
+[SIZE=4][B]Withdraw[/B][/SIZE]
+[LIST]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.XpBottle.Withdraw[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.CashNote.Withdraw[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.PlayerPointsNote.Withdraw[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.BeastLifeSteal.Withdraw[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.BeastMcMMORedeem.Withdraw[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.BeastTokens.<currency_id>.Withdraw[/COLOR][/B]
+[/LIST]
+
+[SIZE=4][B]Withdraw All[/B][/SIZE]
+[LIST]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.XpBottle.Withdraw.All[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.CashNote.Withdraw.All[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.PlayerPointsNote.Withdraw.All[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.BeastMcMMORedeem.Withdraw.All[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.BeastTokens.<currency_id>.Withdraw.All[/COLOR][/B]
+[/LIST]
+
+[SIZE=4][B]mcMMO Skill Withdraw[/B][/SIZE]
+✅ [B][COLOR=rgb(255, 216, 107)]BeastWithdraw.BeastMcMMORedeem.Withdraw.Skill[/COLOR][/B]
+
+[SIZE=4][B]Redeem[/B][/SIZE]
+[LIST]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.XpBottle.Redeem[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.CashNote.Redeem[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.PlayerPointsNote.Redeem[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.BeastLifeSteal.Redeem[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.BeastMcMMORedeem.Redeem[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.BeastTokens.<currency_id>.Redeem[/COLOR][/B]
+[/LIST]
+
+[SIZE=4][B]Stacked Redeem[/B][/SIZE]
+✅ [B][COLOR=rgb(255, 216, 107)]BeastWithdraw.<type>.Redeem.Stacked[/COLOR][/B]
+
+[SIZE=4][B]Bypass Fee / Tax[/B][/SIZE]
+[LIST]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.<type>.ByPass.Fee[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.<type>.ByPass.Tax[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.BeastTokens.<currency_id>.ByPass.Fee[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.BeastTokens.<currency_id>.ByPass.Tax[/COLOR][/B]
+[/LIST]
+
+[SIZE=4][B]Permission Note Groups[/B][/SIZE]
+✅ [B][COLOR=rgb(255, 216, 107)]BeastWithdraw.<type>.PermissionNotes.<group>[/COLOR][/B]
+✅ [B][COLOR=rgb(255, 216, 107)]BeastWithdraw.BeastTokens.<currency_id>.PermissionNotes.<group>[/COLOR][/B]
+
+Used for permission-based min/max/tax settings.
+
+[SIZE=4][B]GUI Permissions[/B][/SIZE]
+[LIST]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.WithdrawGui.Use[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.Depositor.Use[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.<type>.WithdrawGui.Use[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.<type>.Depositor.Use[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.BeastTokens.<currency_id>.WithdrawGui.Use[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.BeastTokens.<currency_id>.Depositor.Use[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.BeastMcMMORedeem.Depositor.Skill.Use[/COLOR][/B]
+[/LIST]
+
+[SIZE=4][B]Admin / Utility[/B][/SIZE]
+[LIST]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.Admin[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.admin.debug[/COLOR][/B]
+[*][B][COLOR=rgb(255, 216, 107)]BeastWithdraw.admin.doctor[/COLOR][/B]
+[/LIST]
+
+[SIZE=4][B]XP Death Drops[/B][/SIZE]
+✅ [B][COLOR=rgb(255, 216, 107)]BeastWithdraw.XpBottle.Drop[/COLOR][/B]
+
+[SIZE=5][B]⚙️ Customization[/B][/SIZE]
+Every note type has its own config folder:
+
+[LIST]
+[*][B][COLOR=rgb(113, 231, 255)]plugins/BeastWithdraw/Withdraws/<Type>/Withdraw.yml[/COLOR][/B]
+[*][B][COLOR=rgb(113, 231, 255)]plugins/BeastWithdraw/Withdraws/<Type>/Depositor.yml[/COLOR][/B]
+[/LIST]
+
+[B]You can customize:[/B]
+✅ Item material
+✅ Display name
+✅ Lore
+✅ Glow
+✅ Custom model data
+✅ Skull textures
+✅ Dropped item name
+✅ NBT keys
+✅ Min/max amounts
+✅ Stack limits
+✅ Tax
+✅ Fees
+✅ Sounds
+✅ Messages
+✅ Required item settings
+✅ GUI buttons and slots
+✅ Empty-slot filler patterns
+✅ Open animations
+
+[B]Amount override example use cases:[/B]
+✅ Different model for small, medium, and large notes
+✅ Premium-looking notes above a configured amount
+✅ Custom admin reward notes using [B]-override <id>[/B]
+✅ Resource-pack note tiers without needing separate commands
+
+[SIZE=5][B] Logging & Safety[/B][/SIZE]
+BeastWithdraw Plus includes transaction logging and safety protections:
+
+✅ Console transaction logs
+✅ Combined log file
+✅ Separate per-type log files
+✅ Log rotation
+✅ Crafting protection
+✅ Villager trade protection
+✅ Grindstone protection
+✅ Safe item return from GUIs
+✅ NBT-based note validation
+✅ Vault transaction verification for cash notes
+✅ BigDecimal-safe cash note storage
+✅ Capacity checks for BeastLifeSteal and BeastMcMMORedeem redemptions
+
+[SIZE=5][B] Why Upgrade To BeastWithdraw Plus?[/B][/SIZE]
+✅ More supported balance types
+✅ Advanced withdraw and deposit GUIs
+✅ Premium integrations like BeastLifeSteal and BeastMcMMORedeem
+✅ [URL='https://www.spigotmc.org/resources/shopkeepers.80756/']Shopkeepers[/URL] support for signed withdrawal-item trading
+✅ mcMMO skill-bound note support
+✅ Amount-based note visuals
+✅ Better configuration tools
+✅ Priority support
+✅ Faster updates
+✅ Direct help from the developer
+
+BeastWithdraw Plus is made for server owners who want a polished, flexible, and future-ready withdrawal system.
+
+[SIZE=5][B]❤️ Support & Community[/B][/SIZE]
+Need help, found a bug, or have a suggestion?
+
+[B]Join our Discord:[/B]
+[URL='https://discord.gg/a2pdAsPS7G']Click here to join Discord[/URL]

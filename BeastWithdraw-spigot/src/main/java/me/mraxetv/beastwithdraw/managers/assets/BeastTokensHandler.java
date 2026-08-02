@@ -108,6 +108,11 @@ public class BeastTokensHandler extends AssetHandler<Double> {
     }
 
     @Override
+    public String getPermissionRoot() {
+        return "BeastWithdraw.BeastTokens." + getID();
+    }
+
+    @Override
     public List<String> getAliases() {
         Set<String> aliases = new LinkedHashSet<>();
         String commandId = getCommandName().toLowerCase(Locale.ENGLISH);
@@ -156,37 +161,37 @@ public class BeastTokensHandler extends AssetHandler<Double> {
 
     @Override
     public boolean hasWithdrawPermission(Player player) {
-        return hasPermission(player, "Withdraw");
+        return hasPermissionNode(player, "Withdraw");
     }
 
     @Override
     public boolean hasWithdrawAllPermission(Player player) {
-        return hasPermission(player, "Withdraw.All");
+        return hasPermissionNode(player, "Withdraw.All");
     }
 
     @Override
     public boolean hasBypassFeePermission(Player player) {
-        return hasPermission(player, "ByPass.Fee");
+        return hasPermissionNode(player, "ByPass.Fee");
     }
 
     @Override
     public boolean hasBypassTaxPermission(Player player) {
-        return hasPermission(player, "ByPass.Tax");
+        return hasPermissionNode(player, "ByPass.Tax");
     }
 
     @Override
     public boolean hasPermissionNote(Player player, String permissionName) {
-        return hasPermission(player, "PermissionNotes." + permissionName);
+        return isPermissionNodeSet(player, "PermissionNotes." + permissionName);
     }
 
     @Override
     public boolean hasRedeemPermission(Player player) {
-        return hasPermission(player, "Redeem");
+        return hasPermissionNode(player, "Redeem");
     }
 
     @Override
     public boolean hasStackedRedeemPermission(Player player) {
-        return hasPermission(player, "Redeem.Stacked");
+        return hasPermissionNode(player, "Redeem.Stacked");
     }
 
     public String getCurrencyId() {
@@ -200,16 +205,6 @@ public class BeastTokensHandler extends AssetHandler<Double> {
 
     public BeastTokenNoteCMD getBeastTokenNoteCMD() {
         return beastTokenNoteCMD;
-    }
-
-    private boolean hasPermission(Player player, String suffix) {
-        if (player == null || suffix == null) return false;
-        if (player.hasPermission("BeastWithdraw." + getID() + "." + suffix)) return true;
-
-        String commandId = getCommandName();
-        return commandId != null
-                && !commandId.equalsIgnoreCase(getID())
-                && player.hasPermission("BeastWithdraw." + commandId + "." + suffix);
     }
 
     private BTTokensManager getApi() {

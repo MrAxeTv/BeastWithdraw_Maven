@@ -21,8 +21,9 @@ Settings:
   Glow:
     Enabled: true
     Color: "AQUA"
-  # Custom model data is supported on 1.14+ versions.
-  CustomModelData: 0
+  # Custom model data is supported on 1.14+ versions. Missing or CLEAR values still attach 0 for Shopkeepers compatibility.
+  ##Optional 26.2 resource pack: regular=500, amount tiers=510-550.
+  CustomModelData: 500
   Name: "<gradient:#54f2d2:#9fb7ff>mcMMO Credit Note</gradient> <gray>(Right-Click)</gray>"
   Lore:
     - "<dark_gray>[</dark_gray><gradient:#54f2d2:#9fb7ff>Credits</gradient><dark_gray>]</dark_gray> <white>%amount%</white>"
@@ -46,17 +47,38 @@ Settings:
   Flags:
     - "HIDE_ENCHANTS"
   AmountOverrides:
-    Enabled: false
+    Enabled: true
+    ##Enabled by default for the bundled visual tiers. Disable if clients do not use the optional 26.2 resource pack.
     Ranges:
+      - Id: small
+        min: 100.0
+        max: 249.0
+        CustomModelData: 510
+        Name: "<gradient:#6fdc9b:#c77b4a>Small mcMMO Credit Note</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#6fdc9b:#c77b4a>Small mcMMO Credit Note</gradient> <gray>x%amount%</gray>"
+      - Id: medium
+        min: 250.0
+        max: 999.0
+        CustomModelData: 520
+        Name: "<gradient:#54f2d2:#d8e5ef>Medium mcMMO Credit Note</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#54f2d2:#d8e5ef>Medium mcMMO Credit Note</gradient> <gray>x%amount%</gray>"
       - Id: large
         min: 1000.0
         max: 9999.0
-        CustomModelData: 10
+        CustomModelData: 530
         Name: "<gradient:#54f2d2:#9fb7ff>Large mcMMO Credit Note</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#54f2d2:#9fb7ff>Large mcMMO Credit Note</gradient> <gray>x%amount%</gray>"
       - Id: premium
         min: 10000.0
-        CustomModelData: 20
+        max: 49999.0
+        CustomModelData: 540
+        Name: "<gradient:#54f2d2:#ffd166>Premium mcMMO Credit Note</gradient> <gray>(Right-Click)</gray>"
         CustomName: "<gradient:#54f2d2:#9fb7ff>Premium mcMMO Credit Note</gradient> <gray>x%amount%</gray>"
+      - Id: legendary
+        min: 50000.0
+        CustomModelData: 550
+        Name: "<gradient:#54f2d2:#ffd166:#9fb7ff>Legendary mcMMO Credit Note</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#54f2d2:#ffd166:#9fb7ff>Legendary mcMMO Credit Note</gradient> <gray>x%amount%</gray>"
   Min: 1
   Max: 100000
   MaxStackSize: 64
@@ -113,7 +135,7 @@ Settings:
   NBTKey: "BeastMcMMORedeemCredits"
   ##Regular withdraw command for normal credits: /mcmmocreditwithdraw <amount|all> [stack]
   ##Skill withdraw uses the same command as: /mcmmocreditwithdraw <skill> <amount|all> [stack]
-  ##Hardcoded permissions: BeastWithdraw.McMMORedeemCredits.Withdraw, BeastWithdraw.McMMORedeemCredits.Withdraw.All, BeastWithdraw.McMMORedeemCredits.Withdraw.Skill
+  ##Hardcoded permissions: BeastWithdraw.BeastMcMMORedeem.Withdraw, BeastWithdraw.BeastMcMMORedeem.Withdraw.All, BeastWithdraw.BeastMcMMORedeem.Withdraw.Skill
   CommandName: "mcmmocreditwithdraw"
   Aliases:
     - "mcmmoctwithdraw"
@@ -157,7 +179,7 @@ WithdrawGUI:
   ##The main /withdrawmenu can still show this type even when this section is disabled.
   Enabled: false
   ##Direct GUI command: /mcmmocreditwithdrawgui
-  ##Hardcoded permission: BeastWithdraw.McMMORedeemCredits.WithdrawGui.Use
+  ##Hardcoded permission: BeastWithdraw.BeastMcMMORedeem.WithdrawGui.Use
   Command:
     Enabled: false
     Name: "mcmmocreditwithdrawgui"

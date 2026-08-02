@@ -101,7 +101,7 @@ public final class WithdrawGuiProfile {
         if (mainProfile || assetHandler == null) {
             return "BeastWithdraw.WithdrawGui.Use";
         }
-        return "BeastWithdraw." + assetHandler.getID() + ".WithdrawGui.Use";
+        return assetHandler.getWithdrawGuiPermission();
     }
 
     public boolean accepts(AssetHandler handler) {

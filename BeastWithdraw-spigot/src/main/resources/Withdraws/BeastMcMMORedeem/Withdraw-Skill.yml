@@ -22,7 +22,9 @@ Settings:
   Glow:
     Enabled: true
     Color: "AQUA"
-  CustomModelData: 0
+  # Missing or CLEAR custom model data still attaches 0 on 1.14+ for Shopkeepers compatibility.
+  ##Optional 26.2 resource pack: regular=600, amount tiers=610-650.
+  CustomModelData: 600
   Name: "<gradient:#8ef6ff:#83ffa6>mcMMO Skill Note</gradient> <gray>(Right-Click)</gray>"
   Lore:
     - "<dark_gray>[</dark_gray><gradient:#8ef6ff:#83ffa6>Skill</gradient><dark_gray>]</dark_gray> <white>%type%</white>"
@@ -49,17 +51,38 @@ Settings:
   Flags:
     - "HIDE_ENCHANTS"
   AmountOverrides:
-    Enabled: false
+    Enabled: true
+    ##Enabled by default for the bundled visual tiers. Disable if clients do not use the optional 26.2 resource pack.
     Ranges:
+      - Id: small
+        min: 100.0
+        max: 249.0
+        CustomModelData: 610
+        Name: "<gradient:#57c7c9:#c77b4a>Small %type% Skill Note</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#57c7c9:#c77b4a>Small %type% Skill Note</gradient> <gray>x%amount%</gray>"
+      - Id: medium
+        min: 250.0
+        max: 999.0
+        CustomModelData: 620
+        Name: "<gradient:#8ef6ff:#cfdcff>Medium %type% Skill Note</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#8ef6ff:#cfdcff>Medium %type% Skill Note</gradient> <gray>x%amount%</gray>"
       - Id: large
         min: 1000.0
         max: 9999.0
-        CustomModelData: 30
+        CustomModelData: 630
         Name: "<gradient:#8ef6ff:#83ffa6>Large %type% Skill Note</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#8ef6ff:#83ffa6>Large %type% Skill Note</gradient> <gray>x%amount%</gray>"
       - Id: premium
         min: 10000.0
-        CustomModelData: 40
+        max: 49999.0
+        CustomModelData: 640
+        Name: "<gradient:#8ef6ff:#ffd166>Premium %type% Skill Note</gradient> <gray>(Right-Click)</gray>"
         CustomName: "<gradient:#8ef6ff:#83ffa6>Premium %type% Skill Note</gradient> <gray>x%amount%</gray>"
+      - Id: legendary
+        min: 50000.0
+        CustomModelData: 650
+        Name: "<gradient:#8ef6ff:#ff66d9:#ffd166>Legendary %type% Skill Note</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#8ef6ff:#ff66d9:#ffd166>Legendary %type% Skill Note</gradient> <gray>x%amount%</gray>"
   Min: 1
   Max: 100000
   MaxStackSize: 64

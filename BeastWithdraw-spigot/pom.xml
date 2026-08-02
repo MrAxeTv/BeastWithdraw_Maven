@@ -9,11 +9,11 @@
     <parent>
         <groupId>me.mraxetv</groupId>
         <artifactId>BeastWithdraw</artifactId>
-        <version>2.9-SNAPSHOT</version>
+        <version>2.5.9</version>
     </parent>
 
     <artifactId>BeastWithdraw-spigot</artifactId>
-    <version>2.5.7</version>
+    <version>2.5.9</version>
     <packaging>jar</packaging>
 
     <name>BeastWithdraw</name>
@@ -51,24 +51,24 @@
                         </goals>
                         <configuration>
                             <target>
-                                <mkdir dir="F:\McServers\starter console\servers\Paper_1.8\plugins"/>
+                                <mkdir dir="F:\McServers\Console\servers\Paper_1.8\plugins"/>
                                 <copy file="${project.build.directory}/${project.name}-${project.parent.version}.jar"
-                                      tofile="F:\McServers\starter console\servers\Paper_1.8\plugins\${project.name}.jar"
+                                      tofile="F:\McServers\Console\servers\Paper_1.8\plugins\${project.name}.jar"
                                       overwrite="true"/>
 
-                                <mkdir dir="F:\McServers\starter console\servers\latests\plugins"/>
+                                <mkdir dir="F:\McServers\Console\servers\latests\plugins"/>
                                 <copy file="${project.build.directory}/${project.name}-${project.parent.version}.jar"
-                                      tofile="F:\McServers\starter console\servers\latests\plugins\${project.name}.jar"
+                                      tofile="F:\McServers\Console\servers\latests\plugins\${project.name}.jar"
                                       overwrite="true"/>
 
                                 <mkdir dir="F:\McServers\Bungee\BC\s1\plugins"/>
                                 <copy file="${project.build.directory}/${project.name}-${project.parent.version}.jar"
-                                      tofile="F:\McServers\starter console\servers\BC 1\plugins\${project.name}.jar"
+                                      tofile="F:\McServers\Console\servers\BC 1\plugins\${project.name}.jar"
                                       overwrite="true"/>
 
                                 <mkdir dir="F:\McServers\Bungee\BC\s2\plugins"/>
                                 <copy file="${project.build.directory}/${project.name}-${project.parent.version}.jar"
-                                      tofile="F:\McServers\starter console\servers\BC 2\plugins\${project.name}.jar"
+                                      tofile="F:\McServers\Console\servers\BC 2\plugins\${project.name}.jar"
                                       overwrite="true"/>
 
                                 <mkdir dir="F:\McServers\production\BeastWithdraw"/>
@@ -107,7 +107,7 @@
 
         <repository>
             <id>shopkeepers-repo</id>
-            <url>https://nexus.lichtspiele.org/repository/releases/</url>
+            <url>https://raw.githubusercontent.com/Shopkeepers/Repository/main/releases/</url>
         </repository>
 
         <repository>
@@ -160,27 +160,39 @@
         <dependency>
             <groupId>me.mraxetv</groupId>
             <artifactId>BeastWithdraw-common</artifactId>
-            <version>2.9-SNAPSHOT</version>
+            <version>2.5.9</version>
             <scope>compile</scope>
         </dependency>
 
         <dependency>
             <groupId>me.mraxetv.beasttokens</groupId>
-            <artifactId>bt-api</artifactId>
-            <version>3.14.5</version>
+            <artifactId>btapi</artifactId>
+            <version>4.3.5</version>
             <scope>provided</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.github.milkbowl</groupId>
+                    <artifactId>VaultAPI</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <dependency>
             <groupId>me.mraxetv.beasttokens</groupId>
             <artifactId>core</artifactId>
-            <version>3.15.0</version>
+            <version>4.3.5</version>
             <scope>provided</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.github.milkbowl</groupId>
+                    <artifactId>VaultAPI</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <dependency>
             <groupId>me.mraxetv.beastlifesteal</groupId>
-            <artifactId>BeastLifeSteal</artifactId>
+            <artifactId>BeastLifeSteal-Core</artifactId>
             <version>2.0.0</version>
             <scope>provided</scope>
         </dependency>
@@ -191,29 +203,22 @@
             <groupId>com.github.MilkBowl</groupId>
             <artifactId>VaultAPI</artifactId>
             <version>1.7</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>org.bukkit</groupId>
-                    <artifactId>bukkit</artifactId>
-                </exclusion>
-            </exclusions>
             <scope>provided</scope>
         </dependency>
 
 
       <!--PlayerPoints-->
         <dependency>
-            <groupId>me.mraxetv.playerpoints</groupId>
-            <artifactId>PlayerPoint</artifactId>
-            <version>3.2.4</version>
+            <groupId>org.black_ixx</groupId>
+            <artifactId>playerpoints</artifactId>
+            <version>3.3.5</version>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
             <groupId>com.nisovin.shopkeepers</groupId>
             <artifactId>ShopkeepersAPI</artifactId>
-            <!-- Replace this with the latest Shopkeepers version -->
-            <version>2.19.0</version>
+            <version>2.27.0</version>
             <scope>provided</scope>
         </dependency>
         <dependency>

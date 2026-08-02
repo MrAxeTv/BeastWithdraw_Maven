@@ -220,33 +220,64 @@ public abstract class AssetHandler<T extends Number> {
                 .replace("%withdraw_command%", getCommandName());
     }
 
+    public String getPermissionRoot() {
+        return "BeastWithdraw." + getID();
+    }
+
+    public String getPermissionNode(String suffix) {
+        if (suffix == null || suffix.trim().isEmpty()) {
+            return getPermissionRoot();
+        }
+        return getPermissionRoot() + "." + suffix;
+    }
+
+    public String getWithdrawPermission() {
+        return getPermissionNode("Withdraw");
+    }
+
+    public String getWithdrawGuiPermission() {
+        return getPermissionNode("WithdrawGui.Use");
+    }
+
+    public String getDepositorPermission() {
+        return getPermissionNode("Depositor.Use");
+    }
+
     public boolean hasWithdrawPermission(Player player) {
-        return player != null && player.hasPermission("BeastWithdraw." + getID() + ".Withdraw");
+        return hasPermissionNode(player, "Withdraw");
     }
 
     public boolean hasWithdrawAllPermission(Player player) {
-        return player != null && player.hasPermission("BeastWithdraw." + getID() + ".Withdraw.All");
+        return hasPermissionNode(player, "Withdraw.All");
     }
 
     public boolean hasBypassFeePermission(Player player) {
-        return player != null && player.hasPermission("BeastWithdraw." + getID() + ".ByPass.Fee");
+        return hasPermissionNode(player, "ByPass.Fee");
     }
 
     public boolean hasBypassTaxPermission(Player player) {
-        return player != null && player.hasPermission("BeastWithdraw." + getID() + ".ByPass.Tax");
+        return hasPermissionNode(player, "ByPass.Tax");
     }
 
     public boolean hasPermissionNote(Player player, String permissionName) {
         return player != null && permissionName != null
-                && player.isPermissionSet("BeastWithdraw." + getID() + ".PermissionNotes." + permissionName);
+                && isPermissionNodeSet(player, "PermissionNotes." + permissionName);
     }
 
     public boolean hasRedeemPermission(Player player) {
-        return player != null && player.hasPermission("BeastWithdraw." + getID() + ".Redeem");
+        return hasPermissionNode(player, "Redeem");
     }
 
     public boolean hasStackedRedeemPermission(Player player) {
-        return player != null && player.hasPermission("BeastWithdraw." + getID() + ".Redeem.Stacked");
+        return hasPermissionNode(player, "Redeem.Stacked");
+    }
+
+    public boolean hasPermissionNode(Player player, String suffix) {
+        return player != null && player.hasPermission(getPermissionNode(suffix));
+    }
+
+    public boolean isPermissionNodeSet(Player player, String suffix) {
+        return player != null && player.isPermissionSet(getPermissionNode(suffix));
     }
 
     public abstract T getBalance(Player p);
@@ -286,7 +317,7 @@ public abstract class AssetHandler<T extends Number> {
     }
 
     public ItemStack getItem(String owner, double value, int amount, boolean signed, double tax, String amountOverrideId) {
-        String canonicalOverrideId = getCanonicalAmountOverrideId(amountOverrideId);
+        String canonicalOverrideId = isAmountItemOverrideFeatureAvailable() ? getCanonicalAmountOverrideId(amountOverrideId) : null;
         NoteItemSettings.NoteVisual noteVisual = getNoteVisual(value, canonicalOverrideId);
         Material itemMaterial = resolveMaterial(noteVisual.getItem());
 
@@ -297,8 +328,11 @@ public abstract class AssetHandler<T extends Number> {
         }
         ItemMeta meta = item.getItemMeta();
 
-        if (noteVisual.isCustomModelDataSet() && MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC1_14_R1)) {
-            meta.setCustomModelData(Integer.valueOf(noteVisual.getCustomModelData()));
+        if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC1_14_R1)) {
+            int customModelData = isCustomModelDataFeatureAvailable() && noteVisual.isCustomModelDataSet()
+                    ? noteVisual.getCustomModelData()
+                    : 0;
+            meta.setCustomModelData(Integer.valueOf(customModelData));
         }
 
         //Set item to glow
@@ -359,7 +393,10 @@ public abstract class AssetHandler<T extends Number> {
         }
         item = tag.getItem();
 
-        if (SkullUtil.isPlayerSkull(item) && noteVisual.getSkullTexture() != null && !noteVisual.getSkullTexture().trim().isEmpty()) {
+        if (isSkullTextureFeatureAvailable()
+                && SkullUtil.isPlayerSkull(item)
+                && noteVisual.getSkullTexture() != null
+                && !noteVisual.getSkullTexture().trim().isEmpty()) {
             String skullTexture = noteVisual.getSkullTexture();
             skullTexture = skullTexture.replace("%player%", owner == null ? "" : owner);
             //Check if  texture value was  not fetched  yet  on server and executes fetching
@@ -380,7 +417,7 @@ public abstract class AssetHandler<T extends Number> {
     }
 
     public NoteItemSettings.NoteVisual getNoteVisual(double amount, String amountOverrideId) {
-        return NoteItemSettings.resolve(getConfig(), amount, amountOverrideId);
+        return NoteItemSettings.resolve(getConfig(), amount, amountOverrideId, isAmountItemOverrideFeatureAvailable());
     }
 
     public String getCustomNameFor(double amount) {
@@ -517,22 +554,33 @@ public abstract class AssetHandler<T extends Number> {
     }
 
     public boolean hasAmountModels() {
-        return getConfig().getBoolean("Settings.AmountOverrides.Enabled", false);
+        return isAmountItemOverrideFeatureAvailable()
+                && getConfig().getBoolean("Settings.AmountOverrides.Enabled", false);
     }
 
     public List<String> getAmountOverrideIds() {
+        if (!isAmountItemOverrideFeatureAvailable()) {
+            return Collections.emptyList();
+        }
         return NoteItemSettings.getOverrideIds(getConfig());
     }
 
     public boolean hasAmountOverrideId(String amountOverrideId) {
+        if (!isAmountItemOverrideFeatureAvailable()) {
+            return false;
+        }
         return NoteItemSettings.hasOverrideId(getConfig(), amountOverrideId);
     }
 
     public String getCanonicalAmountOverrideId(String amountOverrideId) {
+        if (!isAmountItemOverrideFeatureAvailable()) {
+            return null;
+        }
         return NoteItemSettings.getCanonicalOverrideId(getConfig(), amountOverrideId);
     }
 
     public String getAmountOverrideId(ItemStack itemStack) {
+        if (!isAmountItemOverrideFeatureAvailable()) return null;
         if (itemStack == null || !itemStack.hasItemMeta()) return null;
         NBTItem nbtItem = new NBTItem(itemStack);
         if (!nbtItem.hasKey(AMOUNT_OVERRIDE_NBT_TAG)) return null;
@@ -542,6 +590,18 @@ public abstract class AssetHandler<T extends Number> {
 
     public WithdrawItemRequirement getWithdrawItemRequirement() {
         return WithdrawItemRequirement.from(pl, this);
+    }
+
+    private boolean isCustomModelDataFeatureAvailable() {
+        return pl.isProductFeatureAvailable(BeastWithdrawPlugin.FEATURE_CUSTOM_MODEL_DATA);
+    }
+
+    private boolean isAmountItemOverrideFeatureAvailable() {
+        return pl.isProductFeatureAvailable(BeastWithdrawPlugin.FEATURE_AMOUNT_ITEM_OVERRIDES);
+    }
+
+    private boolean isSkullTextureFeatureAvailable() {
+        return pl.isProductFeatureAvailable(BeastWithdrawPlugin.FEATURE_SKULL_TEXTURES);
     }
 
     public String getID() {
@@ -558,6 +618,10 @@ public abstract class AssetHandler<T extends Number> {
 
     public String getConfigFolderName() {
         return configFolderName;
+    }
+
+    protected BeastWithdrawPlugin getPlugin() {
+        return pl;
     }
 
     public String getConfigFileName() {

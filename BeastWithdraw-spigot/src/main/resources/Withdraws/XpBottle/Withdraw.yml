@@ -29,8 +29,9 @@ Settings:
   #https://minecraft-heads.com/custom-heads/head/120999-void-monster copy  "Value" section for skin of head and paste it in SkullTexture
   #You can use %player% or just type  name of player you want
   #SkullTexture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmVhNTdlOWVkOWFmODZlZjc4NWVmZDUwZmY2ODQyMmNlYWZlOTlkZDIwM2Y1MTFjMGIxNTliNjE3ZTkyMTAxOSJ9fX0="
-  # Custom model data is supported on 1.14+ versions.
-  CustomModelData: 0
+  # Custom model data is supported on 1.14+ versions. Missing or CLEAR values still attach 0 for Shopkeepers compatibility.
+  ##Optional 26.2 resource pack: regular=100, amount tiers=110-150.
+  CustomModelData: 100
   ##Default item display used when Player or Server does not override it.
   Name: "<gradient:#ff4d4d:#5dfdff>Experience Bottle</gradient> <gray>(Throw)</gray>"
   Lore:
@@ -69,7 +70,7 @@ Settings:
   ##If a range sets Name or Lore, that value is used for both player-created and server/admin-created notes
   ##unless that same range also sets Player.Name, Server.Name, Player.Lore, or Server.Lore.
   ##To intentionally remove inherited values use explicit clear values:
-  ##  CustomModelData: CLEAR
+  ##  CustomModelData: CLEAR # Resets inherited model data to the explicit compatibility value 0.
   ##  Data: CLEAR
   ##  SkullTexture: ""
   ##  CustomName: ""
@@ -82,32 +83,43 @@ Settings:
   ##    Redeem:
   ##      Enabled: false
   AmountOverrides:
-    Enabled: false
+    Enabled: true
+    ##Enabled by default for the bundled visual tiers. Disable if clients do not use the optional 26.2 resource pack.
     ##Id is optional, but recommended for every range.
     ##Admins can force a named override regardless of amount with:
     ##/BeastWithdraw give <player> <id> <amount> [stack] [tax] [signer] -override <Id>
     ##/BeastWithdraw giveAll <id> <amount> [stack] [tax] [signer] -override <Id>
-    ##Example: forcing Id: large applies this visual even to a 10.0 or 300.0 note.
+    ##Example: forcing Id: large applies this visual even to a 10 or 300 XP bottle.
     Ranges:
+      - Id: small
+        min: 100.0
+        max: 499.0
+        CustomModelData: 110
+        Name: "<gradient:#55e6ff:#ff5aa5>Small Experience Bottle</gradient> <gray>(Throw)</gray>"
+        CustomName: "<gradient:#55e6ff:#ff5aa5>Small XP Bottle</gradient> <gray>x%amount%</gray>"
+      - Id: medium
+        min: 500.0
+        max: 999.0
+        CustomModelData: 120
+        Name: "<gradient:#55e6ff:#ff5aa5>Medium Experience Bottle</gradient> <gray>(Throw)</gray>"
+        CustomName: "<gradient:#55e6ff:#ff5aa5>Medium XP Bottle</gradient> <gray>x%amount%</gray>"
       - Id: large
         min: 1000.0
-        max: 4999.99
-        CustomModelData: 10
+        max: 4999.0
+        CustomModelData: 130
         Name: "<gradient:#ff4d4d:#5dfdff>Large Experience Bottle</gradient> <gray>(Throw)</gray>"
-        Player:
-          Lore:
-            - "<dark_gray>[</dark_gray><gradient:#ff4d4d:#5dfdff>Stored XP</gradient><dark_gray>]</dark_gray> <white>%amount%</white>"
-            - "<dark_gray>[</dark_gray><gradient:#ff4d4d:#5dfdff>Enchanter</gradient><dark_gray>]</dark_gray> <#5dfdff>%player%</#5dfdff>"
-            - "<gray>Large tier player XP bottle.</gray>"
-        Server:
-          Lore:
-            - "<dark_gray>[</dark_gray><gradient:#ff4d4d:#5dfdff>Stored XP</gradient><dark_gray>]</dark_gray> <white>%amount%</white>"
-            - "<dark_gray>[</dark_gray><gradient:#ff4d4d:#5dfdff>Prepared By</gradient><dark_gray>]</dark_gray> <#ff8b8b>Thinkerer</#ff8b8b>"
-            - "<gray>Large tier server XP bottle.</gray>"
+        CustomName: "<gradient:#ff4d4d:#5dfdff>Large XP Bottle</gradient> <gray>x%amount%</gray>"
       - Id: premium
         min: 5000.0
-        CustomModelData: 20
+        max: 7499.0
+        CustomModelData: 140
+        Name: "<gradient:#ffd86b:#71e7ff>Premium Experience Bottle</gradient> <gray>(Throw)</gray>"
         CustomName: "<gradient:#ff4d4d:#5dfdff>Premium XP Bottle</gradient> <gray>x%amount%</gray>"
+      - Id: legendary
+        min: 7500.0
+        CustomModelData: 150
+        Name: "<gradient:#ffd166:#ff4fd8:#5dfdff>Legendary Experience Bottle</gradient> <gray>(Throw)</gray>"
+        CustomName: "<gradient:#ffd166:#ff4fd8:#5dfdff>Legendary XP Bottle</gradient> <gray>x%amount%</gray>"
 
   ##Minimum amount which can be withdrawn to bottle.
   Min: 25

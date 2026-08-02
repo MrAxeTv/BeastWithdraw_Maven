@@ -188,7 +188,7 @@ public class CashNoteCMD extends WithdrawCMD {
         }
 
         for (String key : assetHandler.getConfig().getSection("Settings.PermissionNotes").getRoutesAsStrings(false)) {
-            if (player.isPermissionSet("BeastWithdraw." + assetHandler.getID() + ".PermissionNotes." + key)) {
+            if (assetHandler.hasPermissionNote(player, key)) {
                 min = assetHandler.getConfiguredAmount("Settings.PermissionNotes." + key + ".Min");
             }
         }
@@ -203,7 +203,7 @@ public class CashNoteCMD extends WithdrawCMD {
         }
 
         for (String key : assetHandler.getConfig().getSection("Settings.PermissionNotes").getRoutesAsStrings(false)) {
-            if (player.isPermissionSet("BeastWithdraw." + assetHandler.getID() + ".PermissionNotes." + key)) {
+            if (assetHandler.hasPermissionNote(player, key)) {
                 max = assetHandler.getConfiguredAmount("Settings.PermissionNotes." + key + ".Max");
             }
         }
@@ -212,7 +212,7 @@ public class CashNoteCMD extends WithdrawCMD {
     }
 
     private BigDecimal getFeeAmount(Player player, int stackSize) {
-        if (player.hasPermission("BeastWithdraw." + assetHandler.getID() + ".ByPass.Fee")) {
+        if (assetHandler.hasBypassFeePermission(player)) {
             return BigDecimal.ZERO.setScale(assetHandler.getBalanceDecimal(player).scale(), RoundingMode.DOWN);
         }
 

@@ -1,0 +1,97 @@
+{
+    "model":  {
+                  "type":  "minecraft:range_dispatch",
+                  "property":  "minecraft:custom_model_data",
+                  "index":  0,
+                  "entries":  [
+                                  {
+                                      "threshold":  100,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/xp_bottle_regular"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  101,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/experience_bottle"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  110,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/xp_bottle_small"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  111,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/experience_bottle"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  120,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/xp_bottle_medium"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  121,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/experience_bottle"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  130,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/xp_bottle_large"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  131,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/experience_bottle"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  140,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/xp_bottle_premium"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  141,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/experience_bottle"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  150,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/xp_bottle_legendary"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  151,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/experience_bottle"
+                                                }
+                                  }
+                              ],
+                  "fallback":  {
+                                   "type":  "minecraft:model",
+                                   "model":  "minecraft:item/experience_bottle"
+                               }
+              }
+}

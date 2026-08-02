@@ -97,10 +97,7 @@ public final class DepositGuiProfile {
         if (mainProfile || assetHandler == null) {
             return "BeastWithdraw.Depositor.Use";
         }
-        if ("McMMORedeemSkillCredits".equalsIgnoreCase(assetHandler.getID())) {
-            return "BeastWithdraw.McMMORedeemCredits.Depositor.Skill.Use";
-        }
-        return "BeastWithdraw." + assetHandler.getID() + ".Depositor.Use";
+        return assetHandler.getDepositorPermission();
     }
 
     public boolean accepts(AssetHandler handler) {

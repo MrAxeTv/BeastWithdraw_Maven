@@ -27,8 +27,9 @@ Settings:
   #https://minecraft-heads.com/custom-heads/head/120999-void-monster copy  "Value" section for skin of head and paste it in SkullTexture
   #You can use %player% or just type  name of player you want
   #SkullTexture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmVhNTdlOWVkOWFmODZlZjc4NWVmZDUwZmY2ODQyMmNlYWZlOTlkZDIwM2Y1MTFjMGIxNTliNjE3ZTkyMTAxOSJ9fX0="
-  # Custom model data is supported on 1.14+ versions.
-  CustomModelData: 0
+  # Custom model data is supported on 1.14+ versions. Missing or CLEAR values still attach 0 for Shopkeepers compatibility.
+  ##Optional 26.2 resource pack: regular=200, amount tiers=210-250.
+  CustomModelData: 200
   ##Default item display used when Player or Server does not override it.
   Name: "<gradient:#6dff8a:#ffd76a>Bank Note</gradient> <gray>(Right-Click)</gray>"
   Lore:
@@ -65,7 +66,7 @@ Settings:
   ##If a range sets Name or Lore, that value is used for both player-created and server/admin-created notes
   ##unless that same range also sets Player.Name, Server.Name, Player.Lore, or Server.Lore.
   ##To intentionally remove inherited values use explicit clear values:
-  ##  CustomModelData: CLEAR
+  ##  CustomModelData: CLEAR # Resets inherited model data to the explicit compatibility value 0.
   ##  Data: CLEAR
   ##  SkullTexture: ""
   ##  CustomName: ""
@@ -78,35 +79,43 @@ Settings:
   ##    Redeem:
   ##      Enabled: false
   AmountOverrides:
-    Enabled: false
+    Enabled: true
+    ##Enabled by default for the bundled visual tiers. Disable if clients do not use the optional 26.2 resource pack.
     ##Id is optional, but recommended for every range.
     ##Admins can force a named override regardless of amount with:
     ##/BeastWithdraw give <player> <id> <amount> [stack] [tax] [signer] -override <Id>
     ##/BeastWithdraw giveAll <id> <amount> [stack] [tax] [signer] -override <Id>
     ##Example: forcing Id: large applies this visual even to a 10.0 or 300.0 note.
     Ranges:
+      - Id: small
+        min: 100.0
+        max: 499.99
+        CustomModelData: 210
+        Name: "<gradient:#d9b38c:#f3e4c5>Small Bank Note</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#d9b38c:#f3e4c5>Small Bank Note</gradient> <gray>x%amount%</gray>"
+      - Id: medium
+        min: 500.0
+        max: 999.99
+        CustomModelData: 220
+        Name: "<gradient:#b8e8ff:#e8f4ff>Medium Bank Note</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#b8e8ff:#e8f4ff>Medium Bank Note</gradient> <gray>x%amount%</gray>"
       - Id: large
         min: 1000.0
         max: 4999.99
-        CustomModelData: 10
+        CustomModelData: 230
         Name: "<gradient:#6dff8a:#ffd76a>Large Bank Note</gradient> <gray>(Right-Click)</gray>"
-        Lore:
-          - "<dark_gray>[</dark_gray><gradient:#6dff8a:#ffd76a>Value</gradient><dark_gray>]</dark_gray> <white>%amount%</white>"
-          - "<gray>Large tier note.</gray>"
-        Player:
-          Lore:
-            - "<dark_gray>[</dark_gray><gradient:#6dff8a:#ffd76a>Value</gradient><dark_gray>]</dark_gray> <white>%amount%</white>"
-            - "<dark_gray>[</dark_gray><gradient:#6dff8a:#ffd76a>Signed By</gradient><dark_gray>]</dark_gray> <#6dff8a>%player%</#6dff8a>"
-            - "<gray>Large tier player note.</gray>"
-        Server:
-          Lore:
-            - "<dark_gray>[</dark_gray><gradient:#6dff8a:#ffd76a>Value</gradient><dark_gray>]</dark_gray> <white>%amount%</white>"
-            - "<dark_gray>[</dark_gray><gradient:#6dff8a:#ffd76a>Issued By</gradient><dark_gray>]</dark_gray> <#ffd76a>Beast Bank</#ffd76a>"
-            - "<gray>Large tier server note.</gray>"
+        CustomName: "<gradient:#6dff8a:#ffd76a>Large Bank Note</gradient> <gray>x%amount%</gray>"
       - Id: premium
         min: 5000.0
-        CustomModelData: 20
+        max: 7499.99
+        CustomModelData: 240
+        Name: "<gradient:#ffd76a:#ff8cc6>Premium Bank Note</gradient> <gray>(Right-Click)</gray>"
         CustomName: "<gradient:#6dff8a:#ffd76a>Premium Bank Note</gradient> <gray>x%amount%</gray>"
+      - Id: legendary
+        min: 7500.0
+        CustomModelData: 250
+        Name: "<gradient:#ffe066:#ff66d9:#62f5ff>Legendary Bank Note</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#ffe066:#ff66d9:#62f5ff>Legendary Bank Note</gradient> <gray>x%amount%</gray>"
   ##Minimum amount which can be withdrawn to cash-note.
   Min: 25
   ##Maximum amount which can be withdrawn to cash-note.

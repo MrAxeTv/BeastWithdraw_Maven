@@ -12,9 +12,9 @@
 ## - Shards -> /shardswithdraw
 ##
 ## Hardcoded permissions:
-## - BeastWithdraw.<currency_id>.Withdraw
-## - BeastWithdraw.<currency_id>.Withdraw.All
-## - BeastWithdraw.<currency_id>.Redeem
+## - BeastWithdraw.BeastTokens.<currency_id>.Withdraw
+## - BeastWithdraw.BeastTokens.<currency_id>.Withdraw.All
+## - BeastWithdraw.BeastTokens.<currency_id>.Redeem
 ##
 ## Admin give/giveAll type ids use only the currency id: tokens, gems, shards.
 ## Notes store values in NBT. Do not use item-management plugins that strip NBT.
@@ -32,8 +32,9 @@ Settings:
   #https://minecraft-heads.com/custom-heads/head/120999-void-monster copy  "Value" section for skin of head and paste it in SkullTexture
   #You can use %player% or just type  name of player you want
   SkullTexture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmVhNTdlOWVkOWFmODZlZjc4NWVmZDUwZmY2ODQyMmNlYWZlOTlkZDIwM2Y1MTFjMGIxNTliNjE3ZTkyMTAxOSJ9fX0="
-  # Custom model data is supported on 1.14+ versions.
-  CustomModelData: 0
+  # Custom model data is supported on 1.14+ versions. Missing or CLEAR values still attach 0 for Shopkeepers compatibility.
+  ##Optional 26.2 resource pack: regular=700, amount tiers=710-750.
+  CustomModelData: 700
   ##Default item display used when Player or Server does not override it.
   Name: "<gradient:#62f5ff:#ff66d9>%currency_name% Note</gradient> <gray>(Right-Click)</gray>"
   Lore:
@@ -71,7 +72,7 @@ Settings:
   ##If a range sets Name or Lore, that value is used for both player-created and server/admin-created notes
   ##unless that same range also sets Player.Name, Server.Name, Player.Lore, or Server.Lore.
   ##To intentionally remove inherited values use explicit clear values:
-  ##  CustomModelData: CLEAR
+  ##  CustomModelData: CLEAR # Resets inherited model data to the explicit compatibility value 0.
   ##  Data: CLEAR
   ##  SkullTexture: ""
   ##  CustomName: ""
@@ -84,35 +85,43 @@ Settings:
   ##    Redeem:
   ##      Enabled: false
   AmountOverrides:
-    Enabled: false
+    Enabled: true
+    ##Enabled by default for the bundled visual tiers. Disable if clients do not use the optional 26.2 resource pack.
     ##Id is optional, but recommended for every range.
     ##Admins can force a named override regardless of amount with:
     ##/BeastWithdraw give <player> <id> <amount> [stack] [tax] [signer] -override <Id>
     ##/BeastWithdraw giveAll <id> <amount> [stack] [tax] [signer] -override <Id>
     ##Example: forcing Id: large applies this visual even to a 10.0 or 300.0 note.
     Ranges:
+      - Id: small
+        min: 100.0
+        max: 499.99
+        CustomModelData: 710
+        Name: "<gradient:#d98256:#62f5ff>Small %currency_name% Note</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#d98256:#62f5ff>Small %currency_name% Note</gradient> <gray>x%amount%</gray>"
+      - Id: medium
+        min: 500.0
+        max: 999.99
+        CustomModelData: 720
+        Name: "<gradient:#d8e5ef:#62f5ff>Medium %currency_name% Note</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#d8e5ef:#62f5ff>Medium %currency_name% Note</gradient> <gray>x%amount%</gray>"
       - Id: large
         min: 1000.0
         max: 4999.99
-        CustomModelData: 10
+        CustomModelData: 730
         Name: "<gradient:#62f5ff:#ff66d9>Large %currency_name% Note</gradient> <gray>(Right-Click)</gray>"
-        Lore:
-          - "<dark_gray>[</dark_gray><gradient:#62f5ff:#ff66d9>Value</gradient><dark_gray>]</dark_gray> <white>%amount%</white>"
-          - "<gray>Large tier %currency_name% note.</gray>"
-        Player:
-          Lore:
-            - "<dark_gray>[</dark_gray><gradient:#62f5ff:#ff66d9>Value</gradient><dark_gray>]</dark_gray> <white>%amount%</white>"
-            - "<dark_gray>[</dark_gray><gradient:#62f5ff:#ff66d9>Signed By</gradient><dark_gray>]</dark_gray> <#62f5ff>%player%</#62f5ff>"
-            - "<gray>Large tier player %currency_name% note.</gray>"
-        Server:
-          Lore:
-            - "<dark_gray>[</dark_gray><gradient:#62f5ff:#ff66d9>Value</gradient><dark_gray>]</dark_gray> <white>%amount%</white>"
-            - "<dark_gray>[</dark_gray><gradient:#62f5ff:#ff66d9>Issued By</gradient><dark_gray>]</dark_gray> <#ff66d9>Beast Tokenizer</#ff66d9>"
-            - "<gray>Large tier server %currency_name% note.</gray>"
+        CustomName: "<gradient:#62f5ff:#ff66d9>Large %currency_name% Note</gradient> <gray>x%amount%</gray>"
       - Id: premium
         min: 5000.0
-        CustomModelData: 20
+        max: 7499.99
+        CustomModelData: 740
+        Name: "<gradient:#62f5ff:#ff66d9:#ffd166>Premium %currency_name% Note</gradient> <gray>(Right-Click)</gray>"
         CustomName: "<gradient:#62f5ff:#ff66d9>Premium %currency_name% Note</gradient> <gray>x%amount%</gray>"
+      - Id: legendary
+        min: 7500.0
+        CustomModelData: 750
+        Name: "<gradient:#ffd166:#ff66d9:#62f5ff>Legendary %currency_name% Note</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#ffd166:#ff66d9:#62f5ff>Legendary %currency_name% Note</gradient> <gray>x%amount%</gray>"
   ##Minimum amount which can be withdrawn to one note.
   Min: 25
   ##Maximum amount which can be withdrawn to one note.
@@ -125,7 +134,7 @@ Settings:
   Locale: "en_US"
   DisableDecimals: false
   ##Tax will take specified percentage amount when player redeems this note (0.01% to 100% Possible values).
-  ##Bypass Tax permission: "BeastWithdraw.<currency_id>.ByPass.Tax"
+  ##Bypass Tax permission: "BeastWithdraw.BeastTokens.<currency_id>.ByPass.Tax"
   Tax:
     Lore:
       - ""
@@ -134,8 +143,8 @@ Settings:
     Percentage: 5
 
   ##Min and Max amount per permissions.
-  ##Permission should be BeastWithdraw.<currency_id>.PermissionNotes.<name_of_perm>
-  ##Here is one example: if player has "BeastWithdraw.tokens.PermissionNotes.Small" permission they will be able to withdraw minimum 20 and maximum 50000
+  ##Permission should be BeastWithdraw.BeastTokens.<currency_id>.PermissionNotes.<name_of_perm>
+  ##Here is one example: if player has "BeastWithdraw.BeastTokens.tokens.PermissionNotes.Small" permission they will be able to withdraw minimum 20 and maximum 50000
   ##You can rename this permissions settings and add new ones how you like.
   ##If PermissionNotes are enabled they will override default min and max setting if player has any of permissions for this groups.
   PermissionNotes:
@@ -161,7 +170,7 @@ Settings:
 
   Charges:
     ##Fee will take amount when player withdraws this note.
-    ##Bypass Fee permission: "BeastWithdraw.<currency_id>.ByPass.Fee".
+    ##Bypass Fee permission: "BeastWithdraw.BeastTokens.<currency_id>.ByPass.Fee".
     Fee:
       Enabled: false
       Cost: 100
@@ -248,7 +257,7 @@ WithdrawGUI:
   ##The main /withdrawmenu can still show this currency even when this section is disabled.
   Enabled: false
   ##Direct GUI command: /%currency_id_lower%withdrawgui
-  ##Hardcoded permission: BeastWithdraw.<currency_id>.WithdrawGui.Use
+  ##Hardcoded permission: BeastWithdraw.BeastTokens.<currency_id>.WithdrawGui.Use
   Command:
     Enabled: false
     Name: "%currency_id_lower%withdrawgui"

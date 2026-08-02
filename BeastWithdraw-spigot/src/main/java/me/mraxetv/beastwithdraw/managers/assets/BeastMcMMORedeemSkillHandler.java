@@ -5,13 +5,6 @@ import me.mraxetv.beastwithdraw.commands.WithdrawCMD;
 import org.bukkit.entity.Player;
 
 public class BeastMcMMORedeemSkillHandler extends BeastMcMMORedeemHandler {
-    private static final String REDEEM_PERMISSION = "BeastWithdraw.McMMORedeemCredits.Redeem";
-    private static final String STACKED_REDEEM_PERMISSION = "BeastWithdraw.McMMORedeemCredits.Redeem.Stacked";
-    private static final String WITHDRAW_ALL_PERMISSION = "BeastWithdraw.McMMORedeemCredits.Withdraw.All";
-    private static final String BYPASS_FEE_PERMISSION = "BeastWithdraw.McMMORedeemCredits.ByPass.Fee";
-    private static final String BYPASS_TAX_PERMISSION = "BeastWithdraw.McMMORedeemCredits.ByPass.Tax";
-    private static final String PERMISSION_NOTES_PREFIX = "BeastWithdraw.McMMORedeemCredits.PermissionNotes.";
-
     public BeastMcMMORedeemSkillHandler(BeastWithdrawPlugin plugin, String id) {
         super(plugin, id, "Withdraw-Skill.yml", "Depositer-Skills.yml");
         removeLegacyPermissionConfig();
@@ -25,6 +18,11 @@ public class BeastMcMMORedeemSkillHandler extends BeastMcMMORedeemHandler {
     @Override
     public WithdrawCMD getWithdrawCMD() {
         return null;
+    }
+
+    @Override
+    public String getDepositorPermission() {
+        return getPermissionNode("Depositor.Skill.Use");
     }
 
     @Override
@@ -48,27 +46,27 @@ public class BeastMcMMORedeemSkillHandler extends BeastMcMMORedeemHandler {
 
     @Override
     public boolean hasRedeemPermission(Player player) {
-        return player != null && player.hasPermission(REDEEM_PERMISSION);
+        return hasPermissionNode(player, "Redeem");
     }
 
     @Override
     public boolean hasStackedRedeemPermission(Player player) {
-        return player != null && player.hasPermission(STACKED_REDEEM_PERMISSION);
+        return hasPermissionNode(player, "Redeem.Stacked");
     }
 
     @Override
     public boolean hasWithdrawAllPermission(Player player) {
-        return player != null && player.hasPermission(WITHDRAW_ALL_PERMISSION);
+        return hasPermissionNode(player, "Withdraw.All");
     }
 
     @Override
     public boolean hasBypassFeePermission(Player player) {
-        return player != null && player.hasPermission(BYPASS_FEE_PERMISSION);
+        return hasPermissionNode(player, "ByPass.Fee");
     }
 
     @Override
     public boolean hasBypassTaxPermission(Player player) {
-        return player != null && player.hasPermission(BYPASS_TAX_PERMISSION);
+        return hasPermissionNode(player, "ByPass.Tax");
     }
 
     @Override
@@ -79,7 +77,7 @@ public class BeastMcMMORedeemSkillHandler extends BeastMcMMORedeemHandler {
         if (player == null) {
             return false;
         }
-        return player.hasPermission(PERMISSION_NOTES_PREFIX + permissionName.trim());
+        return player.hasPermission(getPermissionNode("PermissionNotes." + permissionName.trim()));
     }
 
     private void removeLegacyPermissionConfig() {

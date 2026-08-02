@@ -1,0 +1,97 @@
+{
+    "model":  {
+                  "type":  "minecraft:range_dispatch",
+                  "property":  "minecraft:custom_model_data",
+                  "index":  0,
+                  "entries":  [
+                                  {
+                                      "threshold":  400,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/points_voucher_regular"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  401,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/lapis_lazuli"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  410,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/points_voucher_small"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  411,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/lapis_lazuli"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  420,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/points_voucher_medium"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  421,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/lapis_lazuli"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  430,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/points_voucher_large"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  431,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/lapis_lazuli"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  440,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/points_voucher_premium"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  441,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/lapis_lazuli"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  450,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/points_voucher_legendary"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  451,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/lapis_lazuli"
+                                                }
+                                  }
+                              ],
+                  "fallback":  {
+                                   "type":  "minecraft:model",
+                                   "model":  "minecraft:item/lapis_lazuli"
+                               }
+              }
+}

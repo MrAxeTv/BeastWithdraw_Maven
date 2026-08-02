@@ -1,0 +1,97 @@
+{
+    "model":  {
+                  "type":  "minecraft:range_dispatch",
+                  "property":  "minecraft:custom_model_data",
+                  "index":  0,
+                  "entries":  [
+                                  {
+                                      "threshold":  500,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/mcmmo_credit_regular"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  501,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/emerald"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  510,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/mcmmo_credit_small"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  511,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/emerald"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  520,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/mcmmo_credit_medium"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  521,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/emerald"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  530,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/mcmmo_credit_large"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  531,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/emerald"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  540,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/mcmmo_credit_premium"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  541,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/emerald"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  550,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/mcmmo_credit_legendary"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  551,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/emerald"
+                                                }
+                                  }
+                              ],
+                  "fallback":  {
+                                   "type":  "minecraft:model",
+                                   "model":  "minecraft:item/emerald"
+                               }
+              }
+}

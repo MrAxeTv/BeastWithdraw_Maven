@@ -19,7 +19,9 @@ Settings:
   ##Simple glow toggle used by BeastWithdraw item builder.
   Glow: false
   ##Custom model data for resource pack support. Works on 1.14+.
-  CustomModelData: 0
+  # Missing or CLEAR custom model data still attaches 0 on 1.14+ for Shopkeepers compatibility.
+  ##Optional 26.2 resource pack: regular=300, amount tiers=310-350.
+  CustomModelData: 300
   ##Default item display used when Player or Server does not override it.
   Name: "<gradient:#ff5a5f:#ff9a44>Heart Satchel</gradient> <gray>(Right-Click)</gray>"
   Lore:
@@ -51,7 +53,7 @@ Settings:
   ##If a range sets Name or Lore, that value is used for both player-created and server/admin-created notes
   ##unless that same range also sets Player.Name, Server.Name, Player.Lore, or Server.Lore.
   ##To intentionally remove inherited values use explicit clear values:
-  ##  CustomModelData: CLEAR
+  ##  CustomModelData: CLEAR # Resets inherited model data to the explicit compatibility value 0.
   ##  Data: CLEAR
   ##  SkullTexture: ""
   ##  CustomName: ""
@@ -64,22 +66,43 @@ Settings:
   ##    Redeem:
   ##      Enabled: false
   AmountOverrides:
-    Enabled: false
+    Enabled: true
+    ##Enabled by default for the bundled visual tiers. Disable if clients do not use the optional 26.2 resource pack.
     ##Id is optional, but recommended for every range.
     ##Admins can force a named override regardless of amount with:
     ##/BeastWithdraw give <player> <id> <amount> [stack] [tax] [signer] -override <Id>
     ##/BeastWithdraw giveAll <id> <amount> [stack] [tax] [signer] -override <Id>
-    ##Example: forcing Id: large applies this visual even to a 1.0 or 100.0 heart note.
+    ##Example: forcing Id: large applies this visual even to a 1 or 100 heart note.
     Ranges:
-      - Id: large
+      - Id: small
+        min: 5.0
+        max: 9.0
+        CustomModelData: 310
+        Name: "<gradient:#ff6b77:#ff9a8b>Small Heart Satchel</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#ff6b77:#ff9a8b>Small Heart Satchel</gradient> <gray>x%amount%</gray>"
+      - Id: medium
         min: 10.0
+        max: 24.0
+        CustomModelData: 320
+        Name: "<gradient:#ff5a5f:#d9e1e8>Medium Heart Satchel</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#ff5a5f:#d9e1e8>Medium Heart Satchel</gradient> <gray>x%amount%</gray>"
+      - Id: large
+        min: 25.0
         max: 49.0
-        CustomModelData: 10
+        CustomModelData: 330
         Name: "<gradient:#ff5a5f:#ff9a44>Large Heart Satchel</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#ff5a5f:#ff9a44>Large Heart Satchel</gradient> <gray>x%amount%</gray>"
       - Id: premium
         min: 50.0
-        CustomModelData: 20
+        max: 99.0
+        CustomModelData: 340
+        Name: "<gradient:#ff4f81:#ffd166>Premium Heart Satchel</gradient> <gray>(Right-Click)</gray>"
         CustomName: "<gradient:#ff5a5f:#ff9a44>Premium Heart Satchel</gradient> <gray>x%amount%</gray>"
+      - Id: legendary
+        min: 100.0
+        CustomModelData: 350
+        Name: "<gradient:#ff4fd8:#ffd166:#5dfdff>Legendary Heart Satchel</gradient> <gray>(Right-Click)</gray>"
+        CustomName: "<gradient:#ff4fd8:#ffd166:#5dfdff>Legendary Heart Satchel</gradient> <gray>x%amount%</gray>"
   ##Base minimum withdraw amount allowed by the generic BeastWithdraw validator.
   Min: 1
   ##Base maximum withdraw amount allowed by the generic BeastWithdraw validator.
@@ -139,7 +162,7 @@ Settings:
   ##NBT key holding the per-item redeem value for BeastWithdraw's redeem listener.
   NBTKey: "bLifeStealHeart"
   ##Regular withdraw command: /heartwithdraw [amount] [stack] [confirm]
-  ##Hardcoded permission: BeastWithdraw.heartwithdraw.Withdraw
+  ##Hardcoded permission: BeastWithdraw.BeastLifeSteal.Withdraw
   ##Aliases for /heartwithdraw.
   Aliases: [ withdrawheart, blswithdraw ]
   ##Optional item required before a player can create withdraw notes.
@@ -193,7 +216,7 @@ WithdrawGUI:
   ##The main /withdrawmenu can still show this type even when this section is disabled.
   Enabled: false
   ##Direct GUI command: /heartwithdrawgui
-  ##Hardcoded permission: BeastWithdraw.heartwithdraw.WithdrawGui.Use
+  ##Hardcoded permission: BeastWithdraw.BeastLifeSteal.WithdrawGui.Use
   Command:
     Enabled: false
     Name: "heartwithdrawgui"

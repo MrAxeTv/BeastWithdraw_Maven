@@ -1,0 +1,181 @@
+{
+    "model":  {
+                  "type":  "minecraft:range_dispatch",
+                  "property":  "minecraft:custom_model_data",
+                  "index":  0,
+                  "entries":  [
+                                  {
+                                      "threshold":  200,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/cash_note_regular"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  201,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/paper"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  210,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/cash_note_small"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  211,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/paper"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  220,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/cash_note_medium"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  221,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/paper"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  230,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/cash_note_large"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  231,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/paper"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  240,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/cash_note_premium"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  241,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/paper"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  250,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/cash_note_legendary"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  251,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/paper"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  300,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/heart_satchel_regular"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  301,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/paper"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  310,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/heart_satchel_small"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  311,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/paper"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  320,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/heart_satchel_medium"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  321,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/paper"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  330,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/heart_satchel_large"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  331,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/paper"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  340,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/heart_satchel_premium"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  341,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/paper"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  350,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/heart_satchel_legendary"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  351,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "minecraft:item/paper"
+                                                }
+                                  }
+                              ],
+                  "fallback":  {
+                                   "type":  "minecraft:model",
+                                   "model":  "minecraft:item/paper"
+                               }
+              }
+}

@@ -8,7 +8,7 @@
 ## Slot numbers are 1-based.
 Enabled: false
 ##Direct depositor command: /mcmmoskilldeposit
-##Hardcoded permission: BeastWithdraw.McMMORedeemCredits.Depositor.Skill.Use
+##Hardcoded permission: BeastWithdraw.BeastMcMMORedeem.Depositor.Skill.Use
 Command:
   Name: "mcmmoskilldeposit"
   Aliases:

@@ -1,0 +1,286 @@
+{
+    "model":  {
+                  "type":  "minecraft:range_dispatch",
+                  "property":  "minecraft:custom_model_data",
+                  "index":  0,
+                  "entries":  [
+                                  {
+                                      "threshold":  700,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/beasttokens_note_regular"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  701,
+                                      "model":  {
+                                                    "type":  "minecraft:special",
+                                                    "base":  "minecraft:item/template_skull",
+                                                    "model":  {
+                                                                  "type":  "minecraft:player_head"
+                                                              },
+                                                    "transformation":  {
+                                                                           "left_rotation":  [
+                                                                                                 1,
+                                                                                                 0,
+                                                                                                 0,
+                                                                                                 0
+                                                                                             ],
+                                                                           "right_rotation":  [
+                                                                                                  0,
+                                                                                                  0,
+                                                                                                  0,
+                                                                                                  1
+                                                                                              ],
+                                                                           "scale":  [
+                                                                                         1,
+                                                                                         1,
+                                                                                         1
+                                                                                     ],
+                                                                           "translation":  [
+                                                                                               0.5,
+                                                                                               0,
+                                                                                               0.5
+                                                                                           ]
+                                                                       }
+                                                }
+                                  },
+                                  {
+                                      "threshold":  710,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/beasttokens_note_small"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  711,
+                                      "model":  {
+                                                    "type":  "minecraft:special",
+                                                    "base":  "minecraft:item/template_skull",
+                                                    "model":  {
+                                                                  "type":  "minecraft:player_head"
+                                                              },
+                                                    "transformation":  {
+                                                                           "left_rotation":  [
+                                                                                                 1,
+                                                                                                 0,
+                                                                                                 0,
+                                                                                                 0
+                                                                                             ],
+                                                                           "right_rotation":  [
+                                                                                                  0,
+                                                                                                  0,
+                                                                                                  0,
+                                                                                                  1
+                                                                                              ],
+                                                                           "scale":  [
+                                                                                         1,
+                                                                                         1,
+                                                                                         1
+                                                                                     ],
+                                                                           "translation":  [
+                                                                                               0.5,
+                                                                                               0,
+                                                                                               0.5
+                                                                                           ]
+                                                                       }
+                                                }
+                                  },
+                                  {
+                                      "threshold":  720,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/beasttokens_note_medium"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  721,
+                                      "model":  {
+                                                    "type":  "minecraft:special",
+                                                    "base":  "minecraft:item/template_skull",
+                                                    "model":  {
+                                                                  "type":  "minecraft:player_head"
+                                                              },
+                                                    "transformation":  {
+                                                                           "left_rotation":  [
+                                                                                                 1,
+                                                                                                 0,
+                                                                                                 0,
+                                                                                                 0
+                                                                                             ],
+                                                                           "right_rotation":  [
+                                                                                                  0,
+                                                                                                  0,
+                                                                                                  0,
+                                                                                                  1
+                                                                                              ],
+                                                                           "scale":  [
+                                                                                         1,
+                                                                                         1,
+                                                                                         1
+                                                                                     ],
+                                                                           "translation":  [
+                                                                                               0.5,
+                                                                                               0,
+                                                                                               0.5
+                                                                                           ]
+                                                                       }
+                                                }
+                                  },
+                                  {
+                                      "threshold":  730,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/beasttokens_note_large"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  731,
+                                      "model":  {
+                                                    "type":  "minecraft:special",
+                                                    "base":  "minecraft:item/template_skull",
+                                                    "model":  {
+                                                                  "type":  "minecraft:player_head"
+                                                              },
+                                                    "transformation":  {
+                                                                           "left_rotation":  [
+                                                                                                 1,
+                                                                                                 0,
+                                                                                                 0,
+                                                                                                 0
+                                                                                             ],
+                                                                           "right_rotation":  [
+                                                                                                  0,
+                                                                                                  0,
+                                                                                                  0,
+                                                                                                  1
+                                                                                              ],
+                                                                           "scale":  [
+                                                                                         1,
+                                                                                         1,
+                                                                                         1
+                                                                                     ],
+                                                                           "translation":  [
+                                                                                               0.5,
+                                                                                               0,
+                                                                                               0.5
+                                                                                           ]
+                                                                       }
+                                                }
+                                  },
+                                  {
+                                      "threshold":  740,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/beasttokens_note_premium"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  741,
+                                      "model":  {
+                                                    "type":  "minecraft:special",
+                                                    "base":  "minecraft:item/template_skull",
+                                                    "model":  {
+                                                                  "type":  "minecraft:player_head"
+                                                              },
+                                                    "transformation":  {
+                                                                           "left_rotation":  [
+                                                                                                 1,
+                                                                                                 0,
+                                                                                                 0,
+                                                                                                 0
+                                                                                             ],
+                                                                           "right_rotation":  [
+                                                                                                  0,
+                                                                                                  0,
+                                                                                                  0,
+                                                                                                  1
+                                                                                              ],
+                                                                           "scale":  [
+                                                                                         1,
+                                                                                         1,
+                                                                                         1
+                                                                                     ],
+                                                                           "translation":  [
+                                                                                               0.5,
+                                                                                               0,
+                                                                                               0.5
+                                                                                           ]
+                                                                       }
+                                                }
+                                  },
+                                  {
+                                      "threshold":  750,
+                                      "model":  {
+                                                    "type":  "minecraft:model",
+                                                    "model":  "beastwithdraw:item/beasttokens_note_legendary"
+                                                }
+                                  },
+                                  {
+                                      "threshold":  751,
+                                      "model":  {
+                                                    "type":  "minecraft:special",
+                                                    "base":  "minecraft:item/template_skull",
+                                                    "model":  {
+                                                                  "type":  "minecraft:player_head"
+                                                              },
+                                                    "transformation":  {
+                                                                           "left_rotation":  [
+                                                                                                 1,
+                                                                                                 0,
+                                                                                                 0,
+                                                                                                 0
+                                                                                             ],
+                                                                           "right_rotation":  [
+                                                                                                  0,
+                                                                                                  0,
+                                                                                                  0,
+                                                                                                  1
+                                                                                              ],
+                                                                           "scale":  [
+                                                                                         1,
+                                                                                         1,
+                                                                                         1
+                                                                                     ],
+                                                                           "translation":  [
+                                                                                               0.5,
+                                                                                               0,
+                                                                                               0.5
+                                                                                           ]
+                                                                       }
+                                                }
+                                  }
+                              ],
+                  "fallback":  {
+                                   "type":  "minecraft:special",
+                                   "base":  "minecraft:item/template_skull",
+                                   "model":  {
+                                                 "type":  "minecraft:player_head"
+                                             },
+                                   "transformation":  {
+                                                          "left_rotation":  [
+                                                                                1,
+                                                                                0,
+                                                                                0,
+                                                                                0
+                                                                            ],
+                                                          "right_rotation":  [
+                                                                                 0,
+                                                                                 0,
+                                                                                 0,
+                                                                                 1
+                                                                             ],
+                                                          "scale":  [
+                                                                        1,
+                                                                        1,
+                                                                        1
+                                                                    ],
+                                                          "translation":  [
+                                                                              0.5,
+                                                                              0,
+                                                                              0.5
+                                                                          ]
+                                                      }
+                               }
+              }
+}

@@ -34,7 +34,8 @@ final class DepositGuiSoundSettings {
         Sound defaultClick = resolveSound(plugin, "UI_BUTTON_CLICK", null, "deposit-settings.yml Sounds.Click");
         Sound defaultOpen = resolveSound(plugin, "ENTITY_VILLAGER_TRADE", null, "deposit-settings.yml Sounds.MenuOpen");
         return new DepositGuiSoundSettings(
-                profile.getBoolean("Sounds.Enabled", true),
+                plugin.isProductFeatureAvailable(BeastWithdrawPlugin.FEATURE_GUI_SOUNDS)
+                        && profile.getBoolean("Sounds.Enabled", true),
                 resolveSound(plugin, profile.getString("Sounds.Click", "UI_BUTTON_CLICK"), defaultClick,
                         "deposit-settings.yml Sounds.Click"),
                 resolveSound(plugin, profile.getString("Sounds.MenuOpen", "ENTITY_VILLAGER_TRADE"), defaultOpen,

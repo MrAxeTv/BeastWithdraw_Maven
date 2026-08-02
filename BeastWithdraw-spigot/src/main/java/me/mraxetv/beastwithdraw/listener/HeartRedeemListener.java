@@ -35,13 +35,13 @@ public class HeartRedeemListener implements Listener {
         int stackSize = 1;
         boolean fullStack = false;
 
-        if (!player.hasPermission("BeastWithdraw." + assetHandler.getID() + ".Redeem")) {
+        if (!assetHandler.hasRedeemPermission(player)) {
             plugin.getUtils().noPermission(player);
             return;
         }
 
         if (item.getAmount() > 1 && player.isSneaking()
-                && player.hasPermission("BeastWithdraw." + assetHandler.getID() + ".Redeem.Stacked")) {
+                && assetHandler.hasStackedRedeemPermission(player)) {
             stackSize = item.getAmount();
             fullStack = true;
         }

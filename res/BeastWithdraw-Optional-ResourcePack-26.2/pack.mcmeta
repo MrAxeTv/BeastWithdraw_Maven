@@ -1,0 +1,13 @@
+{
+    "pack":  {
+                 "description":  "BeastWithdraw optional 128x128 amount-tier textures for Minecraft Java 26.2",
+                 "min_format":  [
+                                    88,
+                                    0
+                                ],
+                 "max_format":  [
+                                    88,
+                                    0
+                                ]
+             }
+}

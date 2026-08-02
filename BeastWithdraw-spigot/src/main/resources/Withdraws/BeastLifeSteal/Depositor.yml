@@ -7,7 +7,7 @@
 ## Slot numbers are 1-based.
 Enabled: false
 ##Direct depositor command: /heartwithdrawdeposit
-##Hardcoded permission: BeastWithdraw.heartwithdraw.Depositor.Use
+##Hardcoded permission: BeastWithdraw.BeastLifeSteal.Depositor.Use
 Command:
   Name: "heartwithdrawdeposit"
   Aliases:

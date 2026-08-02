@@ -28,7 +28,7 @@ public class WithdrawCMD extends ShortCommand {
     // generate instace of current time
 
     public WithdrawCMD(BeastWithdrawPlugin pl, AssetHandler assetHandler) {
-        super(pl, assetHandler.getCommandName(), assetHandler.getAliases(), "BeastWithdraw." + assetHandler.getID() + ".Withdraw");
+        super(pl, assetHandler.getCommandName(), assetHandler.getAliases(), assetHandler.getWithdrawPermission());
         this.pl = pl;
         this.assetHandler = assetHandler;
         LegacyCommandUtils.applyLegacyCommandFix(pl,this);

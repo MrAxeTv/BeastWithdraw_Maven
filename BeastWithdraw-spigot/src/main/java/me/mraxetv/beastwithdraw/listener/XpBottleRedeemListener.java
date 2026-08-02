@@ -48,14 +48,14 @@ public class XpBottleRedeemListener implements Listener {
         int stackSize = 1;
         boolean fullStack = false;
 
-        if (!p.hasPermission("BeastWithdraw." + assetHandler.getID() + ".Redeem")) {
+        if (!assetHandler.hasRedeemPermission(p)) {
             pl.getUtils().noPermission(p);
             return;
         }
 
         // Check for stacked redeem
         if (item.getAmount() > 1 && p.isSneaking() &&
-                p.hasPermission("BeastWithdraw." + assetHandler.getID() + ".Redeem.Stacked")) {
+                assetHandler.hasStackedRedeemPermission(p)) {
             stackSize = item.getAmount();
             fullStack = true;
         }

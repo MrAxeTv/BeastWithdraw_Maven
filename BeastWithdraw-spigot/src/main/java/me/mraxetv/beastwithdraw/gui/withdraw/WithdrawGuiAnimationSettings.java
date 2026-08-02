@@ -141,7 +141,8 @@ final class WithdrawGuiAnimationSettings {
                 "withdraw-settings.yml " + base + ".Sounds.Item");
 
         return new WithdrawGuiAnimationSettings(
-                profile.getBoolean(base + ".Enabled", false),
+                plugin.isProductFeatureAvailable(BeastWithdrawPlugin.FEATURE_GUI_ANIMATIONS)
+                        && profile.getBoolean(base + ".Enabled", false),
                 Type.fromString(profile.getString(base + ".Type", "CENTER_OUT"), Type.CENTER_OUT),
                 profile.getBoolean(Menu.MAIN_MENU.triggerPath(base), true),
                 profile.getBoolean(Menu.MCMMO_REDEEM_SKILL_MENU.triggerPath(base), true),

@@ -7,10 +7,12 @@ import me.mraxetv.beastlib.lib.boostedyaml.block.implementation.Section;
 import me.mraxetv.beastlib.lib.bstats.bukkit.Metrics;
 import me.mraxetv.beastlib.lib.nbtapi.utils.MinecraftVersion;
 import me.mraxetv.beastlib.utils.LegacyCommandUtils;
+import me.mraxetv.beastlib.utils.MCVersion;
 import me.mraxetv.beastwithdraw.commands.DepositGuiCommand;
 import me.mraxetv.beastwithdraw.commands.WithdrawGuiCommand;
 import me.mraxetv.beastwithdraw.commands.admin.BeastWithdrawCMD;
 import me.mraxetv.beastwithdraw.compatibility.BeastLibCompatibilityGuard;
+import me.mraxetv.beastwithdraw.compatibility.shopkeepers.ShopkeepersWithdrawHook;
 import me.mraxetv.beastwithdraw.filemanager.FileYml;
 import me.mraxetv.beastwithdraw.gui.depositor.DepositGuiManager;
 import me.mraxetv.beastwithdraw.gui.depositor.DepositGuiProfile;
@@ -22,7 +24,6 @@ import me.mraxetv.beastwithdraw.listener.ItemDropListener;
 import me.mraxetv.beastwithdraw.logging.WithdrawLogger;
 import me.mraxetv.beastwithdraw.managers.WithdrawManager;
 import me.mraxetv.beastwithdraw.utils.*;
-import me.mraxetv.beastwithdraw.utils.updatechecker.UpdateManager;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -49,7 +50,25 @@ public class BeastWithdrawPlugin extends JavaPlugin implements BeastLibAPI {
 
 //Add short formated placeholder for large numbers like 1.2K, 3.4M, 5.6B etc. 11/2025
     private static final String DEFAULT_LANGUAGE_FILE = "en-US.yml";
-    private static final String SPIGOT_USER_ID = "%%__USER__%%";
+    private static final String DEFAULT_HELP_HEADER = "&8&m----------------&r &4Beast&bWithdraw &eHelp &8&m----------------";
+    private static final String DEFAULT_HELP_FOOTER = "&8&m------------------------------------------------";
+    private static final String BROKEN_HELP_SEPARATOR = "\u00e2\u017d\u00af";
+    public static final String FEATURE_WITHDRAW_GUI = "withdraw_gui"; // Plus version feature
+    public static final String FEATURE_DEPOSIT_GUI = "deposit_gui"; // Plus version feature
+    public static final String FEATURE_BEASTLIFESTEAL = "beastlifesteal"; // Plus version feature
+    public static final String FEATURE_BEASTMCMMO_REDEEM = "beastmcmmo_redeem"; // Plus version feature
+    public static final String FEATURE_BEASTMCMMO_REDEEM_SKILL = "beastmcmmo_redeem_skill"; // Plus version feature
+    public static final String FEATURE_PLAYERPOINTS = "playerpoints"; // Plus version feature
+    public static final String FEATURE_CUSTOM_MODEL_DATA = "custom_model_data"; // Plus version feature
+    public static final String FEATURE_AMOUNT_ITEM_OVERRIDES = "amount_item_overrides"; // Plus version feature
+    public static final String FEATURE_SKULL_TEXTURES = "skull_textures"; // Plus version feature
+    public static final String FEATURE_REQUIRED_BASE_ITEM = "required_base_item"; // Plus version feature
+    public static final String FEATURE_GUI_ANIMATIONS = "gui_animations"; // Plus version feature
+    public static final String FEATURE_GUI_SOUNDS = "gui_sounds"; // Plus version feature
+    public static final String FEATURE_SHOPKEEPERS = "shopkeepers"; // Plus version feature
+    @SuppressWarnings("unused")
+    //private static volatile String x7 = "%%__USER__%%";
+    private static volatile String x7 = "9999999";
     private YamlDocument messages;
     private Utils utils;
     private ConfigLang configLang;
@@ -62,8 +81,8 @@ public class BeastWithdrawPlugin extends JavaPlugin implements BeastLibAPI {
     private WithdrawManager withdrawManager;
     private WithdrawLogger withdrawLogger;
     private Metrics metrics;
-    private UpdateManager updateManager;
     private BeastLibCompatibilityGuard beastLibCompatibilityGuard;
+    private ShopkeepersWithdrawHook shopkeepersWithdrawHook;
     private DepositGuiManager depositGuiManager;
     private WithdrawGuiManager withdrawGuiManager;
 
@@ -87,7 +106,7 @@ public class BeastWithdrawPlugin extends JavaPlugin implements BeastLibAPI {
         MinecraftVersion.disableBStats();
         MinecraftVersion.disablePackageWarning();
 
-        if( MinecraftVersion.isNewerThan(MinecraftVersion.MC26_1))
+        if( MCVersion.isNewerThan(MCVersion.MC26_2))
         {
             new BukkitRunnable() {
                 @Override
@@ -110,16 +129,6 @@ public class BeastWithdrawPlugin extends JavaPlugin implements BeastLibAPI {
 
         registerCommands();
         registerEvents();
-        updateManager = new UpdateManager(this);
-
-
-        new BeastUtils(this, "13896").getBVersion(version -> {
-            if (getDescription().getVersion().equalsIgnoreCase(version)) {
-                //Bukkit.getConsoleSender().sendMessage(ChatColor.translateAlternateColorCodes('&', "&7[&4Beast&bWithdraw&7] &6There is not a new update available."));
-            } else {
-                //Bukkit.getConsoleSender().sendMessage(ChatColor.translateAlternateColorCodes('&', "&7[&4Beast&bWithdraw&7] &4There is a new update available."));
-            }
-        });
 
         //new ExtensionManager(this);
 
@@ -130,7 +139,7 @@ public class BeastWithdrawPlugin extends JavaPlugin implements BeastLibAPI {
     }
 
     public void reload() {
-        shutdownUpdateManager();
+        shutdownShopkeepersHook();
         HandlerList.unregisterAll(this);
         unregisterAdminCommand();
         unregisterDepositCommand();
@@ -149,7 +158,6 @@ public class BeastWithdrawPlugin extends JavaPlugin implements BeastLibAPI {
         withdrawManager = new WithdrawManager(this);
         registerEvents();
         registerCommands();
-        updateManager = new UpdateManager(this);
     }
 
 
@@ -162,6 +170,33 @@ public class BeastWithdrawPlugin extends JavaPlugin implements BeastLibAPI {
         migrateWithdrawGuiLayoutDefaults();
         migrateLegacyMessagesFile();
         messages = loadLanguageConfig();
+        migrateBrokenHelpFrame();
+    }
+
+    private void migrateBrokenHelpFrame() {
+        if (messages == null) return;
+
+        boolean changed = false;
+        String header = messages.getString("Help.Header", "");
+        if (header.contains(BROKEN_HELP_SEPARATOR)) {
+            messages.set("Help.Header", DEFAULT_HELP_HEADER);
+            changed = true;
+        }
+
+        String footer = messages.getString("Help.Footer", "");
+        if (footer.contains(BROKEN_HELP_SEPARATOR)) {
+            messages.set("Help.Footer", DEFAULT_HELP_FOOTER);
+            changed = true;
+        }
+
+        if (changed) {
+            try {
+                messages.save();
+                getLogger().info("Repaired malformed help header and footer formatting in the active language file.");
+            } catch (IOException exception) {
+                getLogger().warning("Could not save the repaired help header and footer: " + exception.getMessage());
+            }
+        }
     }
 
     private void migrateWithdrawGuiLayoutDefaults() {
@@ -637,16 +672,25 @@ public class BeastWithdrawPlugin extends JavaPlugin implements BeastLibAPI {
         }
         unregisterAdminCommand();
         unregisterDepositCommand();
+        unregisterWithdrawGuiCommand();
         //purgeKnownAdminCommands();
 
         beastWithdrawCMD = new BeastWithdrawCMD(this,"beastwithdraw","Main admin command for BeastWithdraw plugin","/BeastWithdraw help",getSettings().getStringList("Settings.Aliases"));
-        depositGuiManager = new DepositGuiManager(this);
-        for (DepositGuiProfile profile : depositGuiManager.getCommandProfiles()) {
-            depositGuiCommands.add(new DepositGuiCommand(this, depositGuiManager, profile));
+        if (isProductFeatureAvailable(FEATURE_DEPOSIT_GUI)) {
+            depositGuiManager = new DepositGuiManager(this);
+            for (DepositGuiProfile profile : depositGuiManager.getCommandProfiles()) {
+                depositGuiCommands.add(new DepositGuiCommand(this, depositGuiManager, profile));
+            }
+        } else {
+            sendPremiumFeatureDisabled("Deposit GUI");
         }
-        withdrawGuiManager = new WithdrawGuiManager(this);
-        for (WithdrawGuiProfile profile : withdrawGuiManager.getCommandProfiles()) {
-            withdrawGuiCommands.add(new WithdrawGuiCommand(this, withdrawGuiManager, profile));
+        if (isProductFeatureAvailable(FEATURE_WITHDRAW_GUI)) {
+            withdrawGuiManager = new WithdrawGuiManager(this);
+            for (WithdrawGuiProfile profile : withdrawGuiManager.getCommandProfiles()) {
+                withdrawGuiCommands.add(new WithdrawGuiCommand(this, withdrawGuiManager, profile));
+            }
+        } else {
+            sendPremiumFeatureDisabled("Withdraw GUI");
         }
 
 
@@ -669,11 +713,26 @@ public class BeastWithdrawPlugin extends JavaPlugin implements BeastLibAPI {
         if (getSettings().getBoolean("Settings.Withdraws.CashNote.Enabled")) new CancelCraftingListener(this);
         new DispenserXpBottleListener(this);
         new ItemDropListener(this);
+        if (getSettings().getBoolean("Settings.VillagerTrade.AllowShopKeeperPlugin", true)
+                && pm.isPluginEnabled("Shopkeepers")) {
+            if (!isPremiumProductBuild() || !isProductFeatureAvailable(FEATURE_SHOPKEEPERS)) {
+                sendPremiumFeatureDisabled("Shopkeepers integration");
+                return;
+            }
+            try {
+                shopkeepersWithdrawHook = new ShopkeepersWithdrawHook(this);
+                getLogger().info("Enabled Shopkeepers signer-compatible withdraw item trading hook.");
+            } catch (Throwable throwable) {
+                shopkeepersWithdrawHook = null;
+                getLogger().warning("Could not enable the Shopkeepers withdraw item hook: "
+                        + throwable.getMessage());
+            }
+        }
     }
 
 
     public void onDisable() {
-        shutdownUpdateManager();
+        shutdownShopkeepersHook();
         HandlerList.unregisterAll(this);
         if (beastLibCompatibilityGuard != null) {
             beastLibCompatibilityGuard.shutdown();
@@ -690,11 +749,10 @@ public class BeastWithdrawPlugin extends JavaPlugin implements BeastLibAPI {
         if(metrics != null) metrics.shutdown();
     }
 
-    private void shutdownUpdateManager() {
-        if (updateManager != null) {
-            updateManager.shutdown();
-            updateManager = null;
-        }
+    private void shutdownShopkeepersHook() {
+        if (shopkeepersWithdrawHook == null) return;
+        shopkeepersWithdrawHook.shutdown();
+        shopkeepersWithdrawHook = null;
     }
 
     private void unregisterAdminCommand() {
@@ -819,21 +877,27 @@ public class BeastWithdrawPlugin extends JavaPlugin implements BeastLibAPI {
         return withdrawGuiManager;
     }
 
-    public boolean isPremiumBuild() {
-        String spigotUserId = SPIGOT_USER_ID == null ? "" : SPIGOT_USER_ID.trim();
-        return !spigotUserId.isEmpty() && !getSpigotUserPlaceholder().equals(spigotUserId);
+    public boolean isProductFeatureAvailable(String featureKey) {
+        try {
+            return getUpdateService().isFeatureAvailable(this, featureKey);
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
-    public String getSpigotUserId() {
-        return SPIGOT_USER_ID;
+    public boolean isPremiumProductBuild() {
+        try {
+            return getUpdateService().isPremiumBuild(this);
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
-    private String getSpigotUserPlaceholder() {
-        return new String(new char[]{
-                '%', '%', '_', '_',
-                'U', 'S', 'E', 'R',
-                '_', '_', '%', '%'
-        });
+    public void sendPremiumFeatureDisabled(String featureName) {
+        getUtils().sendMessage(
+                getServer().getConsoleSender(),
+                "&7[&4Beast&bWithdraw&7] &e" + featureName + " is a BeastWithdraw Plus feature and was not loaded in this build."
+        );
     }
 
     private void migrateLegacyMessagesFile() {

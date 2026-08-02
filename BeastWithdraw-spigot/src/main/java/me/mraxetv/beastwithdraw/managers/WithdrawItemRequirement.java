@@ -40,7 +40,8 @@ public final class WithdrawItemRequirement {
     private WithdrawItemRequirement(BeastWithdrawPlugin plugin, AssetHandler assetHandler) {
         this.plugin = plugin;
         this.assetHandler = assetHandler;
-        this.enabled = getBoolean("Enabled", false);
+        this.enabled = plugin.isProductFeatureAvailable(BeastWithdrawPlugin.FEATURE_REQUIRED_BASE_ITEM)
+                && getBoolean("Enabled", false);
         this.consume = getBoolean("Consume", true);
         this.amountPerNote = getBoolean("AmountPerNote", true);
         this.amount = Math.max(1, getInt("Amount", 1));

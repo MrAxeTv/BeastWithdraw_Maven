@@ -116,7 +116,8 @@ final class DepositGuiAnimationSettings {
                 "deposit-settings.yml " + base + ".Sounds.Item");
 
         return new DepositGuiAnimationSettings(
-                profile.getBoolean(base + ".Enabled", false),
+                plugin.isProductFeatureAvailable(BeastWithdrawPlugin.FEATURE_GUI_ANIMATIONS)
+                        && profile.getBoolean(base + ".Enabled", false),
                 Type.fromString(profile.getString(base + ".Type", "CENTER_OUT"), Type.CENTER_OUT),
                 Math.max(0, profile.getInt(base + ".StartDelayTicks", 1)),
                 Math.max(1, profile.getInt(base + ".TickDelay", 1)),

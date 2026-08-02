@@ -39,8 +39,9 @@ features:
       - "BeastWithdraw.CashNote.WithdrawGui.Use"
       - "BeastWithdraw.XpBottle.WithdrawGui.Use"
       - "BeastWithdraw.PlayerPointsNote.WithdrawGui.Use"
-      - "BeastWithdraw.heartwithdraw.WithdrawGui.Use"
-      - "BeastWithdraw.<beasttokens_currency_id>.WithdrawGui.Use"
+      - "BeastWithdraw.BeastLifeSteal.WithdrawGui.Use"
+      - "BeastWithdraw.BeastTokens.<beasttokens_currency_id>.WithdrawGui.Use"
+      - "BeastWithdraw.BeastMcMMORedeem.WithdrawGui.Use"
       - "BeastWithdraw.admin.doctor"
     config_files:
       - "BeastWithdraw-spigot/src/main/resources/withdraw-settings.yml"
@@ -93,7 +94,7 @@ features:
     behavior:
       - "The main withdraw GUI opens a type selector for loaded withdraw handlers accepted by withdraw-settings.yml -> AcceptedTypes."
       - "Per-type direct withdraw GUI commands are disabled by default and can be enabled in that type's Withdraw.yml."
-      - "Withdraw GUI command permissions are hardcoded: the main command uses BeastWithdraw.WithdrawGui.Use and per-type direct GUI commands use BeastWithdraw.<typeId>.WithdrawGui.Use."
+      - "Withdraw GUI command permissions are hardcoded: the main command uses BeastWithdraw.WithdrawGui.Use and per-type direct GUI commands use each handler's public permission root plus WithdrawGui.Use."
       - "The withdraw amount GUI defaults to an editable transaction menu with add/remove amount controls, max, reset, stack controls, and a final confirm button."
       - "Withdraw GUI confirm clicks run the same withdraw validation path as normal commands, including min/max, balance, fee, tax, inventory, and required-item checks."
       - "Optional required base items can be matched by material, legacy data, display name, lore, and custom model data."
@@ -148,6 +149,63 @@ features:
       - "Existing XpBottle configs with the key missing or false are updated to Settings.DisableDecimals: true when the XpBottle handler loads."
       - "Withdraw GUI max-per-stack selection floors XP amounts, so a 5202 XP balance with stack 64 selects 81 XP per bottle instead of 81.28."
 
+  permission_namespace_cleanup:
+    status: "implemented"
+    module: "BeastWithdraw-spigot"
+    summary: "Renames integration permission roots to use plugin/integration names instead of internal note ids."
+    changed_permissions:
+      beastlifesteal:
+        old_root: "BeastWithdraw.heartwithdraw"
+        new_root: "BeastWithdraw.BeastLifeSteal"
+        examples:
+          - "BeastWithdraw.BeastLifeSteal.Withdraw"
+          - "BeastWithdraw.BeastLifeSteal.Redeem"
+          - "BeastWithdraw.BeastLifeSteal.Redeem.Stacked"
+          - "BeastWithdraw.BeastLifeSteal.WithdrawGui.Use"
+          - "BeastWithdraw.BeastLifeSteal.Depositor.Use"
+      beastmcmmo_redeem:
+        old_root: "BeastWithdraw.McMMORedeemCredits"
+        new_root: "BeastWithdraw.BeastMcMMORedeem"
+        examples:
+          - "BeastWithdraw.BeastMcMMORedeem.Withdraw"
+          - "BeastWithdraw.BeastMcMMORedeem.Withdraw.All"
+          - "BeastWithdraw.BeastMcMMORedeem.Withdraw.Skill"
+          - "BeastWithdraw.BeastMcMMORedeem.Redeem"
+          - "BeastWithdraw.BeastMcMMORedeem.Redeem.Stacked"
+          - "BeastWithdraw.BeastMcMMORedeem.ByPass.Fee"
+          - "BeastWithdraw.BeastMcMMORedeem.ByPass.Tax"
+          - "BeastWithdraw.BeastMcMMORedeem.WithdrawGui.Use"
+          - "BeastWithdraw.BeastMcMMORedeem.Depositor.Use"
+          - "BeastWithdraw.BeastMcMMORedeem.Depositor.Skill.Use"
+      beasttokens:
+        old_root: "BeastWithdraw.<currency_id>"
+        new_root: "BeastWithdraw.BeastTokens.<currency_id>"
+        examples:
+          - "BeastWithdraw.BeastTokens.tokens.Withdraw"
+          - "BeastWithdraw.BeastTokens.tokens.Withdraw.All"
+          - "BeastWithdraw.BeastTokens.tokens.Redeem"
+          - "BeastWithdraw.BeastTokens.tokens.Redeem.Stacked"
+          - "BeastWithdraw.BeastTokens.tokens.ByPass.Fee"
+          - "BeastWithdraw.BeastTokens.tokens.ByPass.Tax"
+          - "BeastWithdraw.BeastTokens.tokens.PermissionNotes.Small"
+          - "BeastWithdraw.BeastTokens.tokens.WithdrawGui.Use"
+          - "BeastWithdraw.BeastTokens.tokens.Depositor.Use"
+    config_files:
+      - "BeastWithdraw-spigot/src/main/resources/plugin.yml"
+      - "BeastWithdraw-spigot/src/main/resources/Withdraws/BeastLifeSteal/Withdraw.yml"
+      - "BeastWithdraw-spigot/src/main/resources/Withdraws/BeastLifeSteal/Depositor.yml"
+      - "BeastWithdraw-spigot/src/main/resources/Withdraws/BeastMcMMORedeem/Withdraw.yml"
+      - "BeastWithdraw-spigot/src/main/resources/Withdraws/BeastMcMMORedeem/Depositor.yml"
+      - "BeastWithdraw-spigot/src/main/resources/Withdraws/BeastMcMMORedeem/Depositer-Skills.yml"
+      - "BeastWithdraw-spigot/src/main/resources/Withdraws/BeastTokens/Withdraw.yml"
+      - "BeastWithdraw-spigot/src/main/resources/Withdraws/BeastTokens/Depositor.yml"
+    behavior:
+      - "Withdraw command, redeem, stacked redeem, bypass fee/tax, permission-note, withdraw GUI, and depositor permission checks now read each handler's public permission root."
+      - "Internal note type ids, NBT ids, command names, admin give ids, and accepted type ids are unchanged for compatibility."
+      - "BeastTokens currency permissions are nested under BeastWithdraw.BeastTokens.<currency_id> so multiple currencies have a shared parent."
+    verification:
+      - "mvn package"
+
   yaml_default_documentation_cleanup:
     status: "implemented"
     module: "BeastWithdraw-spigot"
@@ -191,10 +249,10 @@ features:
         - "BeastWithdraw.CashNote.Depositor.Use"
         - "BeastWithdraw.XpBottle.Depositor.Use"
         - "BeastWithdraw.PlayerPointsNote.Depositor.Use"
-        - "BeastWithdraw.heartwithdraw.Depositor.Use"
-        - "BeastWithdraw.McMMORedeemCredits.Depositor.Use"
-        - "BeastWithdraw.McMMORedeemCredits.Depositor.Skill.Use"
-        - "BeastWithdraw.<beasttokens_currency_id>.Depositor.Use"
+        - "BeastWithdraw.BeastLifeSteal.Depositor.Use"
+        - "BeastWithdraw.BeastMcMMORedeem.Depositor.Use"
+        - "BeastWithdraw.BeastMcMMORedeem.Depositor.Skill.Use"
+        - "BeastWithdraw.BeastTokens.<beasttokens_currency_id>.Depositor.Use"
       note_redeem_permissions_still_required:
         - "BeastWithdraw.<type>.Redeem"
     config_files:
@@ -232,7 +290,7 @@ features:
       - "Every loaded withdraw type has a sibling deposit override file in plugins/BeastWithdraw/Withdraws/<type-folder>/Depositor.yml."
       - "Per-type deposit override files are disabled by default; setting Enabled: true registers that type's configured deposit command."
       - "Per-type depositors always accept only their own withdraw type and can override GUI layout, buttons, fillers, and command aliases."
-      - "Depositor command permissions are hardcoded: the main depositor uses BeastWithdraw.Depositor.Use, per-type depositors use BeastWithdraw.<typeId>.Depositor.Use, and the mcMMO skill depositor uses BeastWithdraw.McMMORedeemCredits.Depositor.Skill.Use."
+      - "Depositor command permissions are hardcoded: the main depositor uses BeastWithdraw.Depositor.Use, per-type depositors use each handler's public permission root plus Depositor.Use, and the mcMMO skill depositor uses BeastWithdraw.BeastMcMMORedeem.Depositor.Skill.Use."
       - "Depositor GUI action buttons can play configurable click sounds through deposit-settings.yml -> Sounds.Click."
       - "Depositor GUI opens can play BeastMcMMORedeem-style staged open animations through deposit-settings.yml -> Animations.Open.*."
       - "Depositor open animations support SLIDE_LEFT_TO_RIGHT, SLIDE_RIGHT_TO_LEFT, SNAKE, DIAGONAL_WAVE, CENTER_OUT, SPIRAL, RANDOM_POP, and RAIN reveal orders, optional click locking, full top-GUI placeholder staging, optional button-only animation, and per-step sounds."
@@ -304,13 +362,13 @@ features:
           - "/%currency_id_lower%notes"
     permissions:
       currency_specific:
-        - "BeastWithdraw.<currency_id>.Withdraw"
-        - "BeastWithdraw.<currency_id>.Withdraw.All"
-        - "BeastWithdraw.<currency_id>.Redeem"
-        - "BeastWithdraw.<currency_id>.Redeem.Stacked"
-        - "BeastWithdraw.<currency_id>.ByPass.Fee"
-        - "BeastWithdraw.<currency_id>.ByPass.Tax"
-        - "BeastWithdraw.<currency_id>.PermissionNotes.<name>"
+        - "BeastWithdraw.BeastTokens.<currency_id>.Withdraw"
+        - "BeastWithdraw.BeastTokens.<currency_id>.Withdraw.All"
+        - "BeastWithdraw.BeastTokens.<currency_id>.Redeem"
+        - "BeastWithdraw.BeastTokens.<currency_id>.Redeem.Stacked"
+        - "BeastWithdraw.BeastTokens.<currency_id>.ByPass.Fee"
+        - "BeastWithdraw.BeastTokens.<currency_id>.ByPass.Tax"
+        - "BeastWithdraw.BeastTokens.<currency_id>.PermissionNotes.<name>"
     config_files:
       - "BeastWithdraw-spigot/src/main/resources/config.yml"
       - "BeastWithdraw-spigot/src/main/resources/Withdraws/BeastTokens/Withdraw.yml"
@@ -383,15 +441,15 @@ features:
         withdraw_gui: "/mcmmocreditwithdrawgui"
         depositor: "/mcmmocreditdeposit"
     permissions:
-      - "BeastWithdraw.McMMORedeemCredits.Withdraw"
-      - "BeastWithdraw.McMMORedeemCredits.Withdraw.All"
-      - "BeastWithdraw.McMMORedeemCredits.Redeem"
-      - "BeastWithdraw.McMMORedeemCredits.Redeem.Stacked"
-      - "BeastWithdraw.McMMORedeemCredits.ByPass.Fee"
-      - "BeastWithdraw.McMMORedeemCredits.ByPass.Tax"
-      - "BeastWithdraw.McMMORedeemCredits.Withdraw.Skill"
-      - "BeastWithdraw.McMMORedeemCredits.WithdrawGui.Use"
-      - "BeastWithdraw.McMMORedeemCredits.Depositor.Use"
+      - "BeastWithdraw.BeastMcMMORedeem.Withdraw"
+      - "BeastWithdraw.BeastMcMMORedeem.Withdraw.All"
+      - "BeastWithdraw.BeastMcMMORedeem.Redeem"
+      - "BeastWithdraw.BeastMcMMORedeem.Redeem.Stacked"
+      - "BeastWithdraw.BeastMcMMORedeem.ByPass.Fee"
+      - "BeastWithdraw.BeastMcMMORedeem.ByPass.Tax"
+      - "BeastWithdraw.BeastMcMMORedeem.Withdraw.Skill"
+      - "BeastWithdraw.BeastMcMMORedeem.WithdrawGui.Use"
+      - "BeastWithdraw.BeastMcMMORedeem.Depositor.Use"
     config_files:
       - "BeastWithdraw-spigot/src/main/resources/config.yml"
       - "BeastWithdraw-spigot/src/main/resources/Withdraws/BeastMcMMORedeem/Withdraw.yml"
@@ -430,7 +488,7 @@ features:
       - "/mcmmocreditwithdraw <amount|all> [stack] continues to withdraw the BeastMcMMORedeem credit balance."
       - "Withdraws/BeastMcMMORedeem/Withdraw-Skill.yml -> Settings.Enabled toggles the entire skill-note creation feature; when false, normal credit notes still work but skill command input, withdraw GUI skill selection, and admin mcmmoredeemskillcredits give/giveAll are disabled."
       - "Skill-bound notes use their own AssetHandler id plus item visuals, NBT keys, sounds, fees, logs, and messages from Withdraw-Skill.yml."
-      - "Skill-bound note permission checks use hardcoded BeastWithdraw.McMMORedeemCredits.* nodes; Withdraw-Skill.yml no longer exposes Settings.Permission or Settings.Permissions.* override paths."
+      - "Skill-bound note permission checks use hardcoded BeastWithdraw.BeastMcMMORedeem.* nodes; Withdraw-Skill.yml no longer exposes Settings.Permission or Settings.Permissions.* override paths."
       - "Skill-bound notes no longer receive an injected skill lore line; admins can place %type% or %skill% wherever they want in the configured name or lore."
       - "Skill-bound note names, lore, custom drop names, and amount override text resolve %type% and %skill% to the stored mcMMO skill when the skill is available from item NBT."
       - "Admin give/giveAll for mcmmoredeemskillcredits require a skill argument before amount and create notes with that exact skill stored in Settings.SkillNBTKey."
@@ -461,10 +519,14 @@ features:
   withdraw_amount_overrides:
     status: "implemented"
     module: "BeastWithdraw-spigot"
-    summary: "Replaces legacy CustomModel.AmountModelData with full per-amount note item overrides."
+    summary: "Provides full per-amount note item overrides with five shipped tier examples per bundled withdraw type."
+    availability: "BeastWithdraw Plus only"
+    premium_feature_key: "amount_item_overrides"
     config_files:
       - "Withdraws/BeastLifeSteal/Withdraw.yml"
       - "Withdraws/BeastTokens/Withdraw.yml"
+      - "Withdraws/BeastMcMMORedeem/Withdraw.yml"
+      - "Withdraws/BeastMcMMORedeem/Withdraw-Skill.yml"
       - "Withdraws/CashNote/Withdraw.yml"
       - "Withdraws/PlayerPointsNote/Withdraw.yml"
       - "Withdraws/XpBottle/Withdraw.yml"
@@ -487,18 +549,84 @@ features:
       - "/BeastWithdraw give <player> <id> <amount> [stack] [tax] [signer] [-override <Id>] [-s]"
       - "/BeastWithdraw giveAll <id> <amount> [stack] [tax] [signer] [-override <Id>] [-s]"
     behavior:
-      - "Settings.CustomModelData is the default custom model data for notes."
+      - "Every generated withdraw note on Minecraft 1.14+ contains an explicit custom model data component so Shopkeepers-normalized notes remain stack-compatible."
+      - "Settings.CustomModelData is the default custom model data for notes; missing or CLEAR values use the compatibility baseline value 0."
       - "Settings.Name and Settings.Lore are the default display text used when Player or Server display sections do not override them."
       - "Settings.Player and Settings.Server can override only the player-created or staff/console-created note display."
       - "Amount override ranges can override Item, Data, CustomModelData, Glow, SkullTexture, CustomName, Flags, Enchants, Name, Lore, Player, Server, and Sounds."
       - "Missing values in amount overrides inherit from the main Settings section."
       - "When a range sets generic Name or Lore, that value is used for both player-created and server/admin-created notes unless that same range also sets Player.Name, Server.Name, Player.Lore, or Server.Lore."
-      - "Inherited values can be cleared with CLEAR/null for CustomModelData and Data, empty strings for string fields, empty lists/maps for list/map fields, and false for boolean features."
+      - "Inherited CustomModelData can be reset with CLEAR/null to the explicit compatibility baseline value 0; Data uses CLEAR/null, string fields use empty strings, list/map fields use empty collections, and boolean features use false."
       - "Dropped note holograms and withdraw/redeem sounds resolve from the amount-specific override when configured."
       - "Each amount override range can define an optional Id such as large or premium."
+      - "Bundled defaults provide small, medium, large, premium, and legendary example ranges for XP bottles, cash notes, PlayerPoints vouchers, BeastLifeSteal heart satchels, BeastMcMMORedeem credits, mcMMO skill books, and BeastTokens currency notes."
+      - "Settings.AmountOverrides.Enabled defaults to true for every bundled withdraw type so the optional pack tiers work immediately on fresh BeastWithdraw Plus configurations."
+      - "Existing server configurations remain user-owned; an existing false value is not forcibly changed during an update."
+      - "Bundled defaults reserve collision-safe CustomModelData blocks 100-150, 200-250, 300-350, 400-450, 500-550, 600-650, and 700-750 respectively; each type uses its block base for the regular visual and increments of 10 for the five tiers."
       - "Admin give/giveall can force a named override with -override <Id>, ignoring min/max for that created note."
       - "Forced note ids are stored on the item as BeastWithdrawAmountOverride so drops, redeem sounds, and partial heart-note recreation keep the forced visual."
       - "Admin give/giveall always create server/admin-style notes for display selection; the optional signer argument is still stored and available as %player% but does not make the item use the Player display section."
+
+  optional_resource_pack_26_2:
+    status: "implemented"
+    module: "res"
+    summary: "Optional Minecraft Java 26.2 pack with 128x128 regular and five-tier visuals for every bundled withdraw type."
+    availability: "BeastWithdraw Plus only"
+    minecraft_version: "26.2"
+    resource_pack_format: "88.0"
+    artifacts:
+      - "res/BeastWithdraw-Optional-ResourcePack-26.2/"
+      - "res/BeastWithdraw-Optional-ResourcePack-26.2.zip"
+      - "res/BeastWithdraw-Optional-ResourcePack-26.2-Preview.png"
+    content:
+      texture_resolution: "128x128"
+      texture_count: 42
+      tiers:
+        - "regular"
+        - "small"
+        - "medium"
+        - "large"
+        - "premium"
+        - "legendary"
+      custom_model_data:
+        xp_bottle: "100, 110, 120, 130, 140, 150"
+        cash_note: "200, 210, 220, 230, 240, 250"
+        heart_satchel: "300, 310, 320, 330, 340, 350"
+        playerpoints_voucher: "400, 410, 420, 430, 440, 450"
+        mcmmo_credit: "500, 510, 520, 530, 540, 550"
+        mcmmo_skill_book: "600, 610, 620, 630, 640, 650"
+        beasttokens_note: "700, 710, 720, 730, 740, 750"
+    behavior:
+      - "Uses Minecraft 26.2 modern assets/minecraft/items range dispatchers with exact-value fallback guards so custom model ranges do not bleed into unrelated values."
+      - "The PAPER item definition safely combines CashNote and BeastLifeSteal ranges."
+      - "The PLAYER_HEAD item definition preserves Minecraft's vanilla special player-head renderer outside the six BeastTokens model values."
+      - "The ZIP places pack.mcmeta at archive root and is intended for separate optional distribution."
+      - "No animation, emissive/shader, custom-sound, or other special-effect assets are included in this version."
+
+  shopkeepers_withdraw_item_hook:
+    status: "implemented"
+    module: "BeastWithdraw-spigot"
+    summary: "Allows signer-specific BeastWithdraw notes to be used as Shopkeepers merchant inputs without weakening normal note identity or changing stored shop results."
+    availability: "BeastWithdraw Plus only"
+    premium_feature_key: "shopkeepers"
+    dependency:
+      plugin: "Shopkeepers"
+      api_version: "2.27.0"
+      required: false
+    config_options:
+      - "config.yml -> Settings.VillagerTrade.AllowShopKeeperPlugin"
+    behavior:
+      - "Registers Shopkeepers as a soft dependency and enables the hook only in a BeastWithdraw Plus build when Shopkeepers is loaded and AllowShopKeeperPlugin is true."
+      - "Uses the BeastLib product build and feature availability APIs; the free build never registers ShopkeepersWithdrawHook."
+      - "Temporarily adapts BeastWithdraw notes in Shopkeepers merchant input slots to the shop recipe while matching Signed, Signer, and lore differences only."
+      - "Material, display name, withdraw type, stored amount, tax, model data, amount override id, skill/currency identity, and all other item data must still match."
+      - "Original signed items are restored when removed from the merchant input or when the trade UI closes."
+      - "ShopkeeperTradeEvent received-item overrides preserve the original signed item when a player shop accepts it."
+      - "Normal inventory stacking, note creation, redemption, stored Shopkeepers offers/results, and non-Shopkeepers merchant behavior are unchanged."
+    logging:
+      - "Logs one startup message when the Shopkeepers signer-compatible withdraw item hook is enabled."
+    verification:
+      - "mvn package"
 
   beastlifesteal_heart_withdraw:
     status: "implemented"
@@ -510,9 +638,9 @@ features:
         - "/withdrawheart"
         - "/blswithdraw"
     permissions:
-      withdraw_permission: "BeastWithdraw.heartwithdraw.Withdraw"
-      redeem_permission: "BeastWithdraw.heartwithdraw.Redeem"
-      stacked_redeem_permission: "BeastWithdraw.heartwithdraw.Redeem.Stacked"
+      withdraw_permission: "BeastWithdraw.BeastLifeSteal.Withdraw"
+      redeem_permission: "BeastWithdraw.BeastLifeSteal.Redeem"
+      stacked_redeem_permission: "BeastWithdraw.BeastLifeSteal.Redeem.Stacked"
     config_files:
       - "BeastWithdraw-spigot/src/main/resources/Withdraws/BeastLifeSteal/Withdraw.yml"
       - "BeastWithdraw-spigot/src/main/resources/config.yml"
@@ -527,7 +655,7 @@ features:
       - "Settings.Logs.SeparateFile.Enabled"
     behavior:
       - "Uses BeastLifeSteal stored hearts as the withdrawable balance."
-      - "The heart withdraw command permission is hardcoded as BeastWithdraw.heartwithdraw.Withdraw; Withdraw.yml no longer exposes Settings.Permission."
+      - "The heart withdraw command permission is hardcoded as BeastWithdraw.BeastLifeSteal.Withdraw; Withdraw.yml no longer exposes Settings.Permission."
       - "Supports lethal-withdraw blocking or confirm-to-continue flow."
       - "Can block withdraw during BeastLifeSteal grace period."
       - "Redeem logic supports stacked redeem and partial redeem when capacity is limited."
@@ -632,6 +760,29 @@ features:
       - "If the dropped item contains a BeastWithdraw RedeemType tag, its dropped entity name is updated from the withdraw type config."
       - "Glow color is applied through scoreboard teams when glow is enabled and a color is configured."
 
+  admin_version_information:
+    status: "implemented"
+    module: "BeastWithdraw-spigot"
+    summary: "Shows the installed BeastWithdraw version, Free or Plus edition, and official marketplace links in a clean command panel."
+    commands:
+      - "/beastwithdraw version"
+      - "/beastwithdraw ver"
+    permissions:
+      - "BeastWithdraw.Admin"
+      - "BeastWithdraw.admin.version"
+    config_paths:
+      - "Lang/en-US.yml -> Help.Header"
+      - "Lang/en-US.yml -> Help.Footer"
+    links:
+      free_modrinth: "https://modrinth.com/plugin/beastwithdraw"
+      plus_spigot: "https://www.spigotmc.org/resources/beastwithdraw-plus-multy-withdraw.130867/"
+    behavior:
+      - "The version command asks BeastLib whether the current product build is Free or Plus."
+      - "Players receive embedded clickable Modrinth Free and SpigotMC Plus labels; console and legacy chat fallbacks include the visible URLs."
+      - "The command works from console, uses the non-conflicting ver alias, and has an accurate help description."
+      - "The bundled help header and footer use safe ASCII separators instead of malformed mojibake characters."
+      - "Existing active language files containing the known malformed separator are repaired automatically when configuration loads."
+
   update_notifications:
     status: "implemented"
     module: "BeastWithdraw-spigot"
@@ -639,10 +790,11 @@ features:
     permissions:
       - "BeastWithdraw.Admin"
     components:
-      - "Modrinth free update checker"
-      - "Spigot premium update checker"
-      - "Join/login admin notify listener"
-      - "Periodic async recheck task"
+      - "Automatic BeastLib update service registration"
+      - "Modrinth free update checker managed by BeastLib"
+      - "Spigot premium update checker managed by BeastLib"
+      - "Join/login admin notify listener managed by BeastLib"
+      - "Periodic async recheck task managed by BeastLib"
     config_options:
       - "config.yml -> Settings.UpdateNotifications.AdminJoin.Enabled"
     behavior:
@@ -650,25 +802,79 @@ features:
       - "Checks premium BeastWithdrawPlus updates from Spigot."
       - "Periodic update checks run in the background without repeating scheduled chat notices."
       - "Premium promo notice is shown when free is already current but premium is newer."
-      - "Premium/free update announcer selection is based on whether SpigotMC replaces the %%__USER__%% download marker."
+      - "BeastLib automatically discovers BeastWithdraw and handles premium/free update announcer selection by reading the hidden SpigotMC download marker field."
       - "Free builds only send update/premium-promo messages once on startup and optionally when an admin joins."
       - "Free and premium admin join notifications can be disabled with Settings.UpdateNotifications.AdminJoin.Enabled."
+
+  premium_feature_gates:
+    status: "implemented"
+    module: "BeastWithdraw-spigot"
+    summary: "Uses BeastLib product feature availability checks to keep Plus-only integrations, GUIs, and advanced visuals disabled on free builds."
+    dependency:
+      plugin: "BeastLib"
+      minimum_version: "1.6.23"
+    premium_feature_keys:
+      - "withdraw_gui"
+      - "deposit_gui"
+      - "beastlifesteal"
+      - "beastmcmmo_redeem"
+      - "beastmcmmo_redeem_skill"
+      - "playerpoints"
+      - "custom_model_data"
+      - "amount_item_overrides"
+      - "skull_textures"
+      - "required_base_item"
+      - "gui_animations"
+      - "gui_sounds"
+      - "shopkeepers"
+    behavior:
+      - "BeastWithdraw asks BeastLib whether a product feature key is available; BeastWithdraw does not inspect the Spigot marker directly."
+      - "Free builds do not register withdraw GUI commands or create the withdraw GUI manager."
+      - "Free builds do not register deposit GUI commands or create the deposit GUI manager."
+      - "Free builds do not register PlayerPoints note handlers even if config and dependency plugin are enabled."
+      - "Free builds do not register BeastLifeSteal heart note handlers even if config and dependency plugin are enabled."
+      - "Free builds do not register BeastMcMMORedeem credit note handlers even if config and dependency plugin are enabled."
+      - "mcMMO skill-note support is gated separately by the beastmcmmo_redeem_skill feature key."
+      - "Free builds ignore configured Settings.CustomModelData values on all note types, including XpBottle, CashNote, and BeastTokens, but still attach the compatibility baseline value 0."
+      - "Free builds ignore Settings.AmountOverrides and forced amount override ids on all note types."
+      - "Free builds ignore Settings.SkullTexture and Settings.SkullName on all note types."
+      - "Free builds ignore global and per-type RequiredItem rules."
+      - "GUI open animations and GUI sounds have separate Plus feature keys for future reuse."
+      - "Free builds do not register the Shopkeepers signer-compatible withdraw item hook, even when Shopkeepers and its config toggle are enabled."
+      - "Unknown or unavailable BeastLib feature state fails closed for premium-only features."
+
+  free_spigot_description:
+    status: "implemented"
+    module: "docs"
+    summary: "Keeps the free Spigot, Plus Spigot, free Modrinth, and free CurseForge marketplace descriptions synchronized with user-facing features and Plus upgrade callouts."
+    file:
+      - "res/BeastWithdraw-Spigot-Description.bbcode"
+      - "res/BeastWithdrawPlus-Spigot-Description.bbcode"
+      - "res/BeastWithdraw-Modrinth-Description.md"
+      - "res/BeastWithdraw-CurseForge-Description.md"
+    behavior:
+      - "Lists XP, CashNote, and BeastTokens as free withdraw types."
+      - "Adds the BeastWithdraw Plus resource link: https://www.spigotmc.org/resources/beastwithdraw-plus-multy-withdraw.130867/"
+      - "Marks withdraw GUI, deposit GUI, PlayerPoints, BeastLifeSteal, BeastMcMMORedeem, custom model data, amount overrides, skull textures, required base items, GUI animations, GUI sounds, and the Shopkeepers hook as Plus version features."
+      - "Links Shopkeepers integration entries to https://www.spigotmc.org/resources/shopkeepers.80756/."
+      - "Provides a clean CurseForge Markdown-editor description without the obsolete undefined fragments, PlayerPoints-as-free claims, unsupported php tags, or outdated command and permission names."
+      - "Documents that /beastwithdraw version identifies the Free or Plus build and provides the official Modrinth Free and SpigotMC Plus links."
 
   beastlib_version_gate:
     status: "implemented"
     module: "BeastWithdraw-spigot"
-    summary: "Stops normal startup when BeastLib is older than 1.6.22 and registers warning-only fallback commands."
+    summary: "Stops normal startup when BeastLib is older than 1.6.23 and registers warning-only fallback commands."
     commands:
       - "/beastwithdraw"
       - "Enabled withdraw command names and aliases"
     dependency:
       plugin: "BeastLib"
-      minimum_version: "1.6.22"
+      minimum_version: "1.6.23"
       update_url: "https://modrinth.com/plugin/beastlib"
     behavior:
-      - "The first onEnable check verifies that BeastLib is installed, enabled, and at least version 1.6.22."
+      - "The first onEnable check verifies that BeastLib is installed, enabled, and at least version 1.6.23."
       - "When the BeastLib version check fails, normal configs, listeners, managers, metrics, and update checks are not started."
-      - "A console warning is sent 1 tick later explaining that BeastWithdraw requires BeastLib 1.6.22 or higher."
+      - "A console warning is sent 1 tick later explaining that BeastWithdraw requires BeastLib 1.6.23 or higher."
       - "Fallback ShortCommand commands are registered for /beastwithdraw, its aliases, and enabled withdraw commands so command use shows the same update warning."
       - "Fallback alias loading uses Bukkit YamlConfiguration instead of BeastLib BoostedYAML to avoid relying on newer BeastLib config APIs during the version-failure path."
       - "The fallback path does not construct BeastWithdraw Utils or call BeastLibAPI.getUtils() while BeastLib is below the required version."

@@ -18,8 +18,12 @@ public final class NoteItemSettings {
     }
 
     public static NoteVisual resolve(YamlDocument config, double amount, String overrideId) {
+        return resolve(config, amount, overrideId, true);
+    }
+
+    public static NoteVisual resolve(YamlDocument config, double amount, String overrideId, boolean allowAmountOverrides) {
         NoteVisual visual = readBase(config);
-        if (config == null || !config.getBoolean("Settings.AmountOverrides.Enabled", false)) return visual;
+        if (!allowAmountOverrides || config == null || !config.getBoolean("Settings.AmountOverrides.Enabled", false)) return visual;
 
         String forcedId = normalizeOverrideId(overrideId);
         if (forcedId != null) {

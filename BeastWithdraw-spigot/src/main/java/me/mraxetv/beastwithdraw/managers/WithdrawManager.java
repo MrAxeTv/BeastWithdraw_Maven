@@ -28,7 +28,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class WithdrawManager {
-
     private BeastWithdrawPlugin pl;
     public static XpBottleHandler XP_BOTTLE = null;
     public static CashNoteHandler CASH_NOTE = null;
@@ -85,7 +84,9 @@ public class WithdrawManager {
             }
         }
         if (pl.getSettings().getBoolean("Settings.Withdraws.PlayerPointsNote.Enabled")) {
-            if ((pl.getServer().getPluginManager().isPluginEnabled("PlayerPoints"))) {
+            if (!pl.isProductFeatureAvailable(BeastWithdrawPlugin.FEATURE_PLAYERPOINTS)) {
+                pl.sendPremiumFeatureDisabled("PlayerPoints note support");
+            } else if ((pl.getServer().getPluginManager().isPluginEnabled("PlayerPoints"))) {
                 assetsList.put("playerpointsnote", PLAYERPOINTS_NOTE = new PlayerPointsHandler(BeastWithdrawPlugin.getInstance(), "PlayerPointsNote"));
                 pl.getWithdrawLogger().prepareAssetLogs(PLAYERPOINTS_NOTE);
             } else {
@@ -94,7 +95,9 @@ public class WithdrawManager {
             }
         }
         if (pl.getSettings().getBoolean("Settings.Withdraws.BeastLifeSteal.Enabled")) {
-            if (pl.getServer().getPluginManager().isPluginEnabled("BeastLifeSteal")) {
+            if (!pl.isProductFeatureAvailable(BeastWithdrawPlugin.FEATURE_BEASTLIFESTEAL)) {
+                pl.sendPremiumFeatureDisabled("BeastLifeSteal heart note support");
+            } else if (pl.getServer().getPluginManager().isPluginEnabled("BeastLifeSteal")) {
                 assetsList.put("heartwithdraw", BEASTLIFESTEAL_NOTE = new BeastLifeStealHandler(BeastWithdrawPlugin.getInstance(), "heartwithdraw"));
                 pl.getWithdrawLogger().prepareAssetLogs(BEASTLIFESTEAL_NOTE);
                 registerAssetAliases("heartwithdraw",
@@ -108,7 +111,9 @@ public class WithdrawManager {
             }
         }
         if (pl.getSettings().getBoolean("Settings.Withdraws.BeastMcMMORedeem.Enabled")) {
-            if (pl.getServer().getPluginManager().isPluginEnabled("BeastMcMMORedeem")) {
+            if (!pl.isProductFeatureAvailable(BeastWithdrawPlugin.FEATURE_BEASTMCMMO_REDEEM)) {
+                pl.sendPremiumFeatureDisabled("BeastMcMMORedeem credit note support");
+            } else if (pl.getServer().getPluginManager().isPluginEnabled("BeastMcMMORedeem")) {
                 BEASTMCMMOREDEEM_NOTE = new BeastMcMMORedeemHandler(BeastWithdrawPlugin.getInstance(), "McMMORedeemCredits");
                 if (BEASTMCMMOREDEEM_NOTE.isAvailable()) {
                     assetsList.put("mcmmoredeemcredits", BEASTMCMMOREDEEM_NOTE);

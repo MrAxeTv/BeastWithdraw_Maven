@@ -1,0 +1,6 @@
+{
+    "parent":  "minecraft:item/generated",
+    "textures":  {
+                     "layer0":  "beastwithdraw:item/cash_note_small"
+                 }
+}
