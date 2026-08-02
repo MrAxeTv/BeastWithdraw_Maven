@@ -578,6 +578,7 @@ features:
       - "res/BeastWithdraw-Optional-ResourcePack-26.2/"
       - "res/BeastWithdraw-Optional-ResourcePack-26.2.zip"
       - "res/BeastWithdraw-Optional-ResourcePack-26.2-Preview.png"
+      - "res/BeastWithdraw-ResourcePack-Preview-Polished.png"
     content:
       texture_resolution: "128x128"
       texture_count: 42
@@ -848,10 +849,11 @@ features:
     module: "docs"
     summary: "Keeps the free Spigot, Plus Spigot, free Modrinth, and free CurseForge marketplace descriptions synchronized with user-facing features and Plus upgrade callouts."
     file:
-      - "res/BeastWithdraw-Spigot-Description.bbcode"
-      - "res/BeastWithdrawPlus-Spigot-Description.bbcode"
-      - "res/BeastWithdraw-Modrinth-Description.md"
-      - "res/BeastWithdraw-CurseForge-Description.md"
+      - "res/descriptions/BeastWithdraw-Spigot-Description.bbcode"
+      - "res/descriptions/BeastWithdrawPlus-Spigot-Description.bbcode"
+      - "res/descriptions/BeastWithdrawPlus-BuiltByBit-Description.bbcode"
+      - "res/descriptions/BeastWithdraw-Modrinth-Description.md"
+      - "res/descriptions/BeastWithdraw-CurseForge-Description.md"
     behavior:
       - "Lists XP, CashNote, and BeastTokens as free withdraw types."
       - "Adds the BeastWithdraw Plus resource link: https://www.spigotmc.org/resources/beastwithdraw-plus-multy-withdraw.130867/"
@@ -859,6 +861,27 @@ features:
       - "Links Shopkeepers integration entries to https://www.spigotmc.org/resources/shopkeepers.80756/."
       - "Provides a clean CurseForge Markdown-editor description without the obsolete undefined fragments, PlayerPoints-as-free claims, unsupported php tags, or outdated command and permission names."
       - "Documents that /beastwithdraw version identifies the Free or Plus build and provides the official Modrinth Free and SpigotMC Plus links."
+
+  resource_pack_marketplace_launch_kit:
+    status: "implemented"
+    module: "docs"
+    summary: "Standalone BeastWithdraw: Treasury marketplace copy and centrally hosted media for the optional Minecraft Java 26.2 resource pack."
+    files:
+      - "res/descriptions/resource-pack/BeastWithdraw-ResourcePack-Modrinth-Description.md"
+      - "res/descriptions/resource-pack/BeastWithdraw-ResourcePack-CurseForge-Description.md"
+      - "res/descriptions/resource-pack/BeastWithdraw-ResourcePack-Patreon-Launch-Post.md"
+      - "res/descriptions/resource-pack/Publishing-Guide.md"
+      - "res/marketplace-media/resource-pack/BeastWithdraw-ResourcePack-Icon-400.png"
+      - "res/marketplace-media/resource-pack/BeastWithdraw-Logo.webp"
+      - "res/marketplace-media/resource-pack/BeastWithdraw-Main.png"
+      - "res/marketplace-media/resource-pack/BeastWithdraw-Mascot-Feature-Art.jpeg"
+      - "res/marketplace-media/resource-pack/BeastWithdraw-Free-vs-Plus-Features.png"
+    behavior:
+      - "Uses BeastWithdraw: Treasury as the recommended public project title and explains the 42 textures, seven families, six visual stages, requirements, installation, tests, and CustomModelData map."
+      - "Uses GitHub raw media URLs as the canonical source for marketplace artwork."
+      - "Discloses that item textures and promotional visuals were created with AI assistance and labels the composed wall showcase as promotional rather than an unedited gameplay screenshot."
+      - "Treats Modrinth as the primary rewarded download, CurseForge as a secondary rewarded listing, and Patreon as a free launch/community post rather than per-click income."
+      - "Requires a genuine in-game sample before CurseForge submission and does not prepare Planet Minecraft or BuiltByBit listings because their current AI-content policies conflict with the pack."
 
   beastlib_version_gate:
     status: "implemented"

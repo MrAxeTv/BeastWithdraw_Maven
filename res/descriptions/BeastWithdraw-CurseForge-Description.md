@@ -2,25 +2,25 @@
 
 # BeastWithdraw
 
-## Advanced XP, Money & BeastTokens Withdrawal Plugin
+## Advanced XP, Money & [BeastTokens](https://www.spigotmc.org/resources/beasttokens-custom-currency.20806/) Withdrawal Plugin
 
-⭐ **BeastWithdraw** is a powerful and customizable withdrawal system that lets players convert server balances into physical note items.
+⭐ [**BeastWithdraw**](https://www.curseforge.com/minecraft/bukkit-plugins/beastwithdraw-multy-withdraw) is a powerful and customizable withdrawal system that lets players convert server balances into physical note items.
 
-Players can withdraw **XP, money, and BeastTokens currencies** into redeemable bottles or notes, all stored safely using **NBT data**.
+Players can withdraw **XP, money, and [BeastTokens](https://www.spigotmc.org/resources/beasttokens-custom-currency.20806/) currencies** into redeemable bottles or notes, all stored safely using **NBT data**.
 
 Perfect for **Survival**, **Prison**, **RPG**, and **Economy** servers that need a simple, safe, and lightweight withdrawal plugin.
 
 ## ⚠️ Required Dependency
 
-❗ BeastWithdraw **requires BeastLib** to run.
+❗ [BeastWithdraw](https://www.curseforge.com/minecraft/bukkit-plugins/beastwithdraw-multy-withdraw) **requires [BeastLib](https://www.curseforge.com/minecraft/bukkit-plugins/beastlib)** to run.
 
-**Download BeastLib:** [BeastLib on CurseForge](https://www.curseforge.com/minecraft/bukkit-plugins/beastlib)
+**Download [BeastLib](https://www.curseforge.com/minecraft/bukkit-plugins/beastlib) on CurseForge.**
 
 ## ✨ Free Version Features
 
 - ✅ Withdraw **XP into XP Bottles**
 - ✅ Withdraw **money into Cash Notes**
-- ✅ Withdraw **BeastTokens currencies** into notes
+- ✅ Withdraw **[BeastTokens](https://www.spigotmc.org/resources/beasttokens-custom-currency.20806/) currencies** into notes
 - ✅ Redeem **single notes** or **entire stacks by sneaking**
 - ✅ Configurable **minimum and maximum withdrawal limits**
 - ✅ Permission-based **withdrawal limits and note groups**
@@ -40,21 +40,20 @@ Perfect for **Survival**, **Prison**, **RPG**, and **Economy** servers that need
 
 More features are actively being added. Suggestions are always welcome!
 
-## 🚀 Upgrade to BeastWithdraw Plus
+## 🚀 Upgrade to [BeastWithdraw Plus](https://www.spigotmc.org/resources/beastwithdraw-plus-multy-withdraw.130867/)
 
 Want the complete premium system with GUIs, extra integrations, and resource-pack visuals?
 
-**Get BeastWithdraw Plus:** [BeastWithdraw Plus on SpigotMC](https://www.spigotmc.org/resources/beastwithdraw-plus-multy-withdraw.130867/)
+**Get [BeastWithdraw Plus](https://www.spigotmc.org/resources/beastwithdraw-plus-multy-withdraw.130867/) on SpigotMC.**
 
 ### Plus version features
 
 - ⭐ **Withdraw GUI**
 - ⭐ **Deposit GUI**
-- ⭐ **PlayerPoints notes**
 - ⭐ **BeastLifeSteal heart notes**
 - ⭐ **BeastMcMMORedeem credit notes**
 - ⭐ **mcMMO skill-bound notes**
-- ⭐ **Custom model data** on XP, Cash, BeastTokens, and all note types
+- ⭐ **Custom model data** on XP, Cash, [BeastTokens](https://www.spigotmc.org/resources/beasttokens-custom-currency.20806/), and all note types
 - ⭐ **Amount-based item overrides** for resource-pack note tiers
 - ⭐ **Skull texture note items**
 - ⭐ **Required base items** before creating notes
@@ -62,16 +61,17 @@ Want the complete premium system with GUIs, extra integrations, and resource-pac
 - ⭐ **GUI click and opening sounds**
 - ⭐ **[Shopkeepers integration](https://www.spigotmc.org/resources/shopkeepers.80756/)** for trading signed withdrawal items
 - ⭐ Priority support and faster updates
+- ⭐ **PlayerPoints notes**
 
 ## 🎨 Optional Minecraft 26.2 Resource Pack
 
-BeastWithdraw Plus includes ready-to-use configuration examples for an optional **128×128 Minecraft Java 26.2 resource pack**. It supplies a regular model plus **small, medium, large, premium, and legendary** amount-tier textures for XP bottles, cash notes, BeastTokens, PlayerPoints, heart satchels, mcMMO credits, and mcMMO skill books.
+[BeastWithdraw Plus](https://www.spigotmc.org/resources/beastwithdraw-plus-multy-withdraw.130867/) includes ready-to-use configuration examples for an optional **128×128 Minecraft Java 26.2 resource pack**. It supplies a regular model plus **small, medium, large, premium, and legendary** amount-tier textures for XP bottles, cash notes, [BeastTokens](https://www.spigotmc.org/resources/beasttokens-custom-currency.20806/), heart satchels, mcMMO credits, mcMMO skill books, and PlayerPoints vouchers.
 
-The pack is distributed as a separate optional download. **Custom model data and automatic amount-tier visuals require BeastWithdraw Plus.** Five-tier amount overrides are enabled by default in fresh Plus configurations; servers that do not distribute the pack can disable them per withdraw type.
+The pack is distributed as a separate optional download. **Custom model data and automatic amount-tier visuals require [BeastWithdraw Plus](https://www.spigotmc.org/resources/beastwithdraw-plus-multy-withdraw.130867/).** Five-tier amount overrides are enabled by default in fresh Plus configurations; servers that do not distribute the pack can disable them per withdraw type.
 
 ![BeastWithdraw Plus optional resource-pack item preview](https://raw.githubusercontent.com/MrAxeTv/BeastWithdraw_Maven/master/res/BeastWithdraw-ResourcePack-Preview-Polished.png)
 
-*BeastWithdraw Plus resource-pack preview. Includes Plus-only PlayerPoints, BeastLifeSteal, and BeastMcMMORedeem visuals.*
+*[BeastWithdraw Plus](https://www.spigotmc.org/resources/beastwithdraw-plus-multy-withdraw.130867/) resource-pack preview. Includes Plus-only BeastLifeSteal, BeastMcMMORedeem, and PlayerPoints visuals.*
 
 ## ⚖️ Free vs Plus Feature Comparison
 
@@ -101,10 +101,10 @@ The plugin will generate its configuration files automatically.
 
 ### Plus optional integrations
 
-- PlayerPoints — **Plus version feature**
 - BeastLifeSteal — **Plus version feature**
 - BeastMcMMORedeem — **Plus version feature**
 - [Shopkeepers](https://www.spigotmc.org/resources/shopkeepers.80756/) — **Plus version feature**
+- PlayerPoints — **Plus version feature**
 
 ## 🎮 Player Commands
 
@@ -129,9 +129,9 @@ Withdraw a specific XP amount, all available XP, or an amount based on levels—
 
 `/withdraw` is an alias for the cash note command.
 
-### BeastTokens Currency Notes
+### [BeastTokens](https://www.spigotmc.org/resources/beasttokens-custom-currency.20806/) Currency Notes
 
-BeastWithdraw creates one withdrawal command for each BeastTokens currency.
+[BeastWithdraw](https://www.curseforge.com/minecraft/bukkit-plugins/beastwithdraw-multy-withdraw) creates one withdrawal command for each [BeastTokens](https://www.spigotmc.org/resources/beasttokens-custom-currency.20806/) currency.
 
 ```text
 /tokenswithdraw <amount> [stack]
@@ -162,7 +162,7 @@ CashNote
 <beasttokens_currency_id>
 ```
 
-**BeastTokens examples:**
+**[BeastTokens](https://www.spigotmc.org/resources/beasttokens-custom-currency.20806/) examples:**
 
 ```text
 /beastwithdraw give MrAxeTv tokens 100

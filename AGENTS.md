@@ -15,14 +15,20 @@
 ## Marketplace Description Sync
 
 - Whenever a user-facing feature or integration is added or changed, update all applicable marketplace descriptions in the same task:
-  - [`res/BeastWithdraw-Modrinth-Description.md`](./res/BeastWithdraw-Modrinth-Description.md)
-  - [`res/BeastWithdraw-Spigot-Description.bbcode`](./res/BeastWithdraw-Spigot-Description.bbcode)
-  - [`res/BeastWithdrawPlus-Spigot-Description.bbcode`](./res/BeastWithdrawPlus-Spigot-Description.bbcode)
-  - [`res/BeastWithdrawPlus-BuiltByBit-Description.bbcode`](./res/BeastWithdrawPlus-BuiltByBit-Description.bbcode)
-  - [`res/BeastWithdraw-CurseForge-Description.md`](./res/BeastWithdraw-CurseForge-Description.md)
+  - [`res/descriptions/BeastWithdraw-Modrinth-Description.md`](./res/descriptions/BeastWithdraw-Modrinth-Description.md)
+  - [`res/descriptions/BeastWithdraw-Spigot-Description.bbcode`](./res/descriptions/BeastWithdraw-Spigot-Description.bbcode)
+  - [`res/descriptions/BeastWithdrawPlus-Spigot-Description.bbcode`](./res/descriptions/BeastWithdrawPlus-Spigot-Description.bbcode)
+  - [`res/descriptions/BeastWithdrawPlus-BuiltByBit-Description.bbcode`](./res/descriptions/BeastWithdrawPlus-BuiltByBit-Description.bbcode)
+  - [`res/descriptions/BeastWithdraw-CurseForge-Description.md`](./res/descriptions/BeastWithdraw-CurseForge-Description.md)
+  - [`res/descriptions/resource-pack/BeastWithdraw-ResourcePack-Modrinth-Description.md`](./res/descriptions/resource-pack/BeastWithdraw-ResourcePack-Modrinth-Description.md)
+  - [`res/descriptions/resource-pack/BeastWithdraw-ResourcePack-CurseForge-Description.md`](./res/descriptions/resource-pack/BeastWithdraw-ResourcePack-CurseForge-Description.md)
+  - [`res/descriptions/resource-pack/BeastWithdraw-ResourcePack-Patreon-Launch-Post.md`](./res/descriptions/resource-pack/BeastWithdraw-ResourcePack-Patreon-Launch-Post.md)
 - Link third-party integrations to their official marketplace or project page when one is available.
-- Keep marketplace screenshots in [`res`](./res), push them to GitHub with the matching description changes, and embed their `raw.githubusercontent.com` URLs instead of uploading separate copies to each marketplace.
+- Embed links directly in the names of MrAxeTv/Beast plugins and point each name to its corresponding listing on the marketplace used by that description. If that marketplace has no listing, use the plugin's official public listing elsewhere; never invent a URL.
+- In feature and integration lists, prioritize first-party Beast plugins and place PlayerPoints last.
+- Keep new marketplace screenshots and artwork in [`res/marketplace-media`](./res/marketplace-media), push them to GitHub with the matching description changes, and embed their `raw.githubusercontent.com` URLs instead of maintaining separate marketplace copies. Preserve already-published media paths unless every live description is updated at the same time.
 - Do not use AI-generated or AI-edited promotional images in the BuiltByBit description; its marketplace policy prohibits them when they depict product visuals.
+- Do not prepare or publish this AI-assisted resource pack on Planet Minecraft while its submission rules prohibit AI-generated content that replaces the creator's own work.
 
 ## Verification
 
