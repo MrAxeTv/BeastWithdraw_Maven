@@ -7,6 +7,8 @@ settings are enabled.
 
 ![Withdraw type selector showing the available note systems](../assets/images/BeastWithdrawPlus-Withdraw-Type-Selector-GUI.png)
 
+[Watch the selector show the balance and command for each note type](../assets/images/beastwithdraw-withdraw-menu.gif).
+
 ## Open The Main Menu
 
 The default command is `/withdrawmenu`. Its aliases are `/withdrawgui`,

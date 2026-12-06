@@ -48,6 +48,8 @@ root or a display name. This list controls the shared depositor only.
 
 ## Depositing Notes
 
+![Note Depositor with an XP bottle and a signed Tokens note in the input slots and an emerald Deposit button at the top](../assets/images/beastwithdraw-note-depositor.png)
+
 1. Open the menu and put notes in its open input slots.
 2. Click the Deposit button.
 3. Check the per-currency result and any skipped-item messages.
