@@ -1,14 +1,14 @@
 # GitHub and GitBook Workflow
 
-The BeastWithdraw wiki source lives in [`docs/gitbook/`](../gitbook/README.md). The repository-root `.gitbook.yaml` points GitBook to that folder, and [`SUMMARY.md`](../gitbook/SUMMARY.md) controls page order. Use the same repository workflow as the BeastTokens wiki.
+The BeastWithdraw wiki source lives in [`docs/gitbook/`](../gitbook/README.md). The root `gitbook-docs.yaml` maps a dedicated GitBook site to that folder, and [`SUMMARY.md`](../gitbook/SUMMARY.md) controls page order.
 
 ## Review and push the docs
 
 The repository is `MrAxeTv/BeastWithdraw_Maven`. Stage only the documentation paths when preparing a wiki-only commit:
 
 ```powershell
-git status --short -- .gitbook.yaml docs
-git add -- .gitbook.yaml docs/gitbook docs/maintainers/github-gitbook-workflow.md
+git status --short -- .gitbook.yaml gitbook-docs.yaml docs
+git add -- .gitbook.yaml gitbook-docs.yaml docs/gitbook docs/maintainers/github-gitbook-workflow.md
 git diff --cached --stat
 git commit -m "Add BeastWithdraw GitBook wiki"
 git push origin HEAD
@@ -16,11 +16,18 @@ git push origin HEAD
 
 Use the branch selected in GitBook. To preview changes separately, push a docs branch and sync it to a draft space.
 
-## Connect the BeastWithdraw space
+## Sync a dedicated BeastWithdraw site
+
+1. In GitBook, open the empty BeastWithdraw docs site and choose **Git Sync** with GitHub.
+2. Select `MrAxeTv/BeastWithdraw_Maven` and branch `master`. Keep **Project directory** at `./`.
+3. Choose **GitHub → GitBook** for the initial sync. GitBook reads `gitbook-docs.yaml` and creates a BeastWithdraw space from `docs/gitbook/`.
+4. Click **Sync**, then check the Welcome page, navigation, and images before publishing. Keep the `beastwithdraw` space key stable in later edits so GitBook keeps the same space.
+
+## Sync a single BeastWithdraw space
 
 1. In GitBook, open the BeastWithdraw space and set up Git Sync for GitHub.
 2. Authorize the GitBook GitHub app for `MrAxeTv/BeastWithdraw_Maven` and select the branch containing these files.
-3. Use the repository root as the project directory so GitBook reads the root `.gitbook.yaml`. That file selects `docs/gitbook/` as the content root. If you already manage the space through site-level directory mapping, map the space to `docs/gitbook/`, where it can discover `README.md` and `SUMMARY.md` directly.
+3. Select **Space Git Sync** if GitBook asks for a scope. The root `.gitbook.yaml` selects `docs/gitbook/` as the content root.
 4. Choose **GitHub → GitBook** for the initial sync into the intended space. Preview the page order, images, and links in GitBook before publishing.
 
 See GitBook's [initial sync guide](https://gitbook.com/docs/guides/editing-and-publishing-documentation/import-or-migrate-your-content-to-gitbook-with-git-sync) and [content configuration reference](https://gitbook.com/docs/docs-as-code/git-sync/content-configuration).

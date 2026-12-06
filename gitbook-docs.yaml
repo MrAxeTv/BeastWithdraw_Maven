@@ -1,0 +1,12 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: BeastWithdraw
+  structure:
+    - type: space
+      key: beastwithdraw
+      title: BeastWithdraw
+      path: docs
+      default: true
+      content:
+        directory: ./docs/gitbook
+        language: en
