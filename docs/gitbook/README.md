@@ -1,6 +1,6 @@
 # BeastWithdraw
 
-![BeastWithdraw logo](assets/images/beastwithdraw-logo.webp)
+<figure><img src="assets/images/beastwithdraw-welcome-banner.png" alt="Beast Withdraw from The Beast Universe, with the blue mascot holding a potion and a note" width="1000"><figcaption></figcaption></figure>
 
 BeastWithdraw turns player balances into physical notes and bottles. Players can withdraw XP, money, or a supported currency, then hand the item to another player or redeem it later.
 
